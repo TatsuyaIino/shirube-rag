@@ -512,15 +512,24 @@ export function verify(sentences, retrieved) {
 }
 
 // ---- 読み込み ----
+// 公開先はバイナリの形式を配れないため、数値の表は Base64 の文字で置いてある
+function fromBase64(bytes) {
+  const bin = atob(new TextDecoder().decode(bytes).trim());
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
 export async function loadModel(fetchBytes, base = "model/") {
+  const text = (b) => new TextDecoder().decode(b);
   const [meta, pieces, scores, table, scales, rowOf, added] = await Promise.all([
-    fetchBytes(base + "meta.json").then((b) => JSON.parse(new TextDecoder().decode(b))),
-    fetchBytes(base + "pieces.txt").then((b) => new TextDecoder().decode(b).split("\n")),
-    fetchBytes(base + "scores.f64").then((b) => new Float64Array(b.buffer, b.byteOffset, b.byteLength / 8)),
-    fetchBytes(base + "embeddings.i8").then((b) => new Int8Array(b.buffer, b.byteOffset, b.byteLength)),
-    fetchBytes(base + "scales.f32").then((b) => new Float32Array(b.buffer, b.byteOffset, b.byteLength / 4)),
-    fetchBytes(base + "row_of.i32").then((b) => new Int32Array(b.buffer, b.byteOffset, b.byteLength / 4)),
-    fetchBytes(base + "added.json").then((b) => JSON.parse(new TextDecoder().decode(b))),
+    fetchBytes(base + "meta.json").then((b) => JSON.parse(text(b))),
+    fetchBytes(base + "pieces.txt").then((b) => text(b).split("\n")),
+    fetchBytes(base + "scores.f64.b64.txt").then((b) => new Float64Array(fromBase64(b).buffer)),
+    fetchBytes(base + "embeddings.i8.b64.txt").then((b) => new Int8Array(fromBase64(b).buffer)),
+    fetchBytes(base + "scales.f32.b64.txt").then((b) => new Float32Array(fromBase64(b).buffer)),
+    fetchBytes(base + "row_of.i32.b64.txt").then((b) => new Int32Array(fromBase64(b).buffer)),
+    fetchBytes(base + "added.json").then((b) => JSON.parse(text(b))),
   ]);
   const tokenizer = new UnigramTokenizer(pieces, scores, { unkId: meta.unk_id ?? 0, added });
   return new StaticEmbedder({ table, scales, rowOf, dims: meta.dims, tokenizer });

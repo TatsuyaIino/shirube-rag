@@ -254,7 +254,10 @@ function renderAnswer(q, r, report, top, note, isAuto) {
   if (!r.answerable) {
     html += `<div class="abstain"><b>規程の中に、答えが見つかりませんでした。</b>${r.missing ? `<br><span class="small">${esc(r.missing)}</span>` : ""}${contact ? `<br><span class="small">いちばん近い文書の問い合わせ先: ${esc(contact)}</span>` : ""}</div>`;
   } else {
-    html += r.sentences.map((s) => `<p class="sent">${esc(s.text).replace(/\n/g, "<br>")}${s.chunk_ids.map((id) => (idx.has(id) ? `<button class="stamp" data-src="${idx.get(id)}" title="${esc(top[idx.get(id) - 1].chunk.path)}">根拠${idx.get(id)}</button>` : `<span class="stamp" title="検索結果にない引用">?</span>`)).join("")}</p>`).join("");
+    const stamps = (s) => s.chunk_ids.map((id) => (idx.has(id) ? `<button class="stamp" data-src="${idx.get(id)}" title="${esc(top[idx.get(id) - 1].chunk.path)}">根拠${idx.get(id)}</button>` : `<span class="stamp" title="検索結果にない引用">?</span>`)).join("");
+    // 抜粋の回答で表の行を選んだときは、見出し行と一緒に小さな表で見せる
+    const isTable = (t) => t.split("\n").every((l) => l.trim().startsWith("|"));
+    html += r.sentences.map((s) => (isTable(s.text) ? `<div class="sent">${md(s.text)}${stamps(s)}</div>` : `<p class="sent">${esc(s.text).replace(/\n/g, "<br>")}${stamps(s)}</p>`)).join("");
     const issues = report.flatMap((s, i) => s.issues.map((m) => `${i + 1}文目: ${m}`));
     html += issues.length
       ? `<div class="verdict bad"><b>根拠の検証: 要確認</b><br>${issues.map(esc).join("<br>")}</div>`
@@ -509,12 +512,13 @@ function drawMetro(names) {
     const yl = H / 2;
     const step = (W - pad * 2) / (n - 1);
     s += `<path d="M${pad - 30},${yl} H${W - pad + 30}" stroke="var(--red)" stroke-width="10" stroke-linecap="round" fill="none"/>`;
-    s += `<text x="${pad - 30}" y="${yl + 44}" style="fill:var(--muted);font-size:13px">文書</text><text x="${W - pad + 30}" y="${yl + 44}" text-anchor="end" style="fill:var(--muted);font-size:13px">回答</text>`;
     metroNames.forEach((name, i) => {
       const x = pad + step * i;
       const up = i % 2 === 0;
+      const anchor = i === 0 ? "start" : i === n - 1 ? "end" : "middle";
+      const tx = i === 0 ? x - 16 : i === n - 1 ? x + 16 : x;
       s += `<circle cx="${x}" cy="${yl}" r="13" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/>`;
-      s += `<text x="${x}" y="${up ? yl - 30 : yl + 44}" text-anchor="middle" style="font-weight:700;font-size:16px">${i + 1}. ${esc(name)}</text>`;
+      s += `<text x="${tx}" y="${up ? yl - 30 : yl + 44}" text-anchor="${anchor}" style="font-weight:700;font-size:16px">${i + 1}. ${esc(name)}</text>`;
     });
   }
   svg.innerHTML = s;
@@ -568,11 +572,13 @@ async function uploadDoc(file) {
 
 // ---- コード ----
 async function showFile(path) {
+  const entry = S.files.find((f) => f.path === path);
+  if (!entry) return;
   $$("#files button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.path === path)));
   $("#codename").textContent = path;
   $("#codetext").textContent = "読み込んでいます…";
   try {
-    const r = await fetch(`src/${path}.txt`);
+    const r = await fetch(entry.file);
     $("#codetext").textContent = r.ok ? await r.text() : "読み込めませんでした";
   } catch {
     $("#codetext").textContent = "読み込めませんでした";

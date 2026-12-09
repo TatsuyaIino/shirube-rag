@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import shutil
 import sys
@@ -59,10 +60,16 @@ def build_model() -> None:
     vocab = tok["model"]["vocab"]
     assert not any("\n" in p for p, _ in vocab), "改行を含む語があると pieces.txt が壊れる"
     (out / "pieces.txt").write_text("\n".join(p for p, _ in vocab), encoding="utf-8")
-    np.asarray([s for _, s in vocab], dtype="<f8").tofile(out / "scores.f64")
     write_json(out / "added.json", [[a["content"], a["id"]] for a in tok.get("added_tokens", [])])
-    for name in ("embeddings.i8", "scales.f32", "row_of.i32"):
-        shutil.copyfile(MODEL / name, out / name)
+    # 公開先はバイナリの形式を配れないため、Base64 の文字にして置く（ブラウザで元のバイト列に戻す）
+    blobs = {
+        "scores.f64": np.asarray([s for _, s in vocab], dtype="<f8").tobytes(),
+        "embeddings.i8": (MODEL / "embeddings.i8").read_bytes(),
+        "scales.f32": (MODEL / "scales.f32").read_bytes(),
+        "row_of.i32": (MODEL / "row_of.i32").read_bytes(),
+    }
+    for name, data in blobs.items():
+        (out / f"{name}.b64.txt").write_text(base64.b64encode(data).decode("ascii"), encoding="ascii")
     meta = json.loads((MODEL / "meta.json").read_text(encoding="utf-8"))
     meta["unk_id"] = tok["model"].get("unk_id", 0)
     write_json(out / "meta.json", meta)
@@ -102,10 +109,11 @@ def build_code() -> None:
         if not p.exists():
             print(f"（ない）{rel}", file=sys.stderr)
             continue
-        dst = SITE / "src" / (rel + ".txt")
+        stored = "src/" + rel.replace(".github/", "github/") + ".txt"  # 「.」で始まるフォルダは公開先で扱えないことがある
+        dst = SITE / stored
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(p, dst)
-        listed.append({"path": rel, "lines": len(p.read_text(encoding="utf-8").splitlines())})
+        listed.append({"path": rel, "file": stored, "lines": len(p.read_text(encoding="utf-8").splitlines())})
     write_json(SITE / "src" / "files.json", listed)
 
 
