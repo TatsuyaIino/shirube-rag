@@ -1,0 +1,545 @@
+{
+ "prompt_version": "ctx-v1",
+ "note": "Contextual Retrieval の文脈。開発時にClaude（claude-opus-5-5）が CONTEXT_USER の決まりに沿って作成し、保存したもの。評価の質問を作ったのと同じ開発の流れで書いたため、言い換えの選び方に評価の質問の影響が入っている可能性がある。+文脈の改善幅は参考値として扱う。ANTHROPIC_API_KEY を設定して `python -m shirube contextualize --refresh` を実行すると、APIで作り直せる。",
+ "contexts": {
+  "93a98d4895eab1f5": {
+   "chunk_id": "childcare:s1",
+   "context": "育児・介護休業の手引きの1で、育児休業の期間と延長、男性が取れる産後パパ育休（出生時育児休業）、申請の期限を説明した部分。育休・パパ育休・子育てのための休業。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "81c12d3f5e80223b": {
+   "chunk_id": "childcare:s2",
+   "context": "育児・介護休業の手引きの2で、子育て中の従業員が1日の勤務時間を短くできる短時間勤務の対象の子の年齢と時間を説明した部分。時短勤務・勤務時間の短縮。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "7aa94ea593d40b90": {
+   "chunk_id": "childcare:s3",
+   "context": "育児・介護休業の手引きの3で、子どもの病気やけが・予防接種・学校行事のために取れる子の看護等休暇の日数と取り方を説明した部分。子どもの通院・看病のための休み。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "cfd7206a36cbfe96": {
+   "chunk_id": "childcare:s4",
+   "context": "育児・介護休業の手引きの4で、要介護の家族のための介護休業の通算日数と分割の回数、申請の期限を説明した部分。介護のための長期休業・親の介護。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "2d9486848c9399d1": {
+   "chunk_id": "childcare:s5",
+   "context": "育児・介護休業の手引きの5で、要介護の家族の介護や通院の付き添いのために取れる介護休暇の日数と取り方を説明した部分。介護のための短い休み・通院の付き添い。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "567079dd96463e1e": {
+   "chunk_id": "childcare:s6",
+   "context": "育児・介護休業の手引きの6で、育児休業中の育児休業給付金と社会保険料の免除、手続きと書類の案内を説明した部分。育休中のお金・給付金・手当。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "5b2ee121243279f6": {
+   "chunk_id": "condolence:a1",
+   "context": "慶弔見舞金規程の第1条で、慶事・弔事・災害のときに会社が支給するお金について定める目的を述べた部分。慶弔金・お祝い・お見舞いの総則。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "c86ac5a035d60af8": {
+   "chunk_id": "condolence:a2",
+   "context": "慶弔見舞金規程の第2条で、本人の結婚、出産、子の小学校入学のときに支給する祝金の額を定めた部分。結婚祝い・出産祝い・入学祝いのお金。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "860fd6a70a80e277": {
+   "chunk_id": "condolence:a3",
+   "context": "慶弔見舞金規程の第3条で、本人や家族が亡くなったときに支給する弔慰金の額を、亡くなった方の続柄ごとに定めた部分。香典・お悔やみのお金・死亡時の支給。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "8aed81c72f2e0c8c": {
+   "chunk_id": "condolence:a4",
+   "context": "慶弔見舞金規程の第4条で、業務外のけがや病気で長く休んだときと、災害で住まいに被害を受けたときの見舞金を定めた部分。病気見舞い・災害見舞い。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "5ff9517790faf09f": {
+   "chunk_id": "condolence:a5",
+   "context": "慶弔見舞金規程の第5条で、慶弔見舞金の申請の期限とワークフローでの申請、結婚・出産の証明書類の添付を定めた部分。お祝い金の申請方法・必要書類。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "22b16d39e7432ba6": {
+   "chunk_id": "documents:a1",
+   "context": "文書管理規程の第1条で、会社の文書の作成・保存・廃棄について定める目的を述べた部分。書類管理・ファイリングの総則。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "53dab6667703f990": {
+   "chunk_id": "documents:a2",
+   "context": "文書管理規程の第2条で、契約書・経理書類・議事録・人事書類・稟議書・日報などの保存期間を文書の種類ごとに定めた部分。書類の保管期間・何年残すか。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "0a63203d8ca61122": {
+   "chunk_id": "documents:a3",
+   "context": "文書管理規程の第3条で、紙の文書の電子化と、電子帳簿保存法に対応した請求書・領収書の電子データの保存方法を定めた部分。ペーパーレス・スキャン保存・電帳法。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "2f2367060678318c": {
+   "chunk_id": "documents:a4",
+   "context": "文書管理規程の第4条で、保存期間を過ぎた文書の廃棄の申請と、機密の紙文書のシュレッダー・溶解処理と記録を定めた部分。書類の処分・機密文書の捨て方。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "352c32d0417d2783": {
+   "chunk_id": "expenses:a1",
+   "context": "経費精算規程の第1条で、業務のために立て替えた費用を精算する手続きを定める目的を述べた部分。立替金・経費の払い戻し。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "1ee6ded8f36c603f": {
+   "chunk_id": "expenses:a2",
+   "context": "経費精算規程の第2条で、精算できる経費の種類（近距離の交通費・会議費・接待交際費・消耗品・書籍・通信費）を定めた部分。経費で落とせるもの・対象費用。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "464b0a7989eb6522": {
+   "chunk_id": "expenses:a3",
+   "context": "経費精算規程の第3条で、立て替えた経費の申請期限と、期限を過ぎた場合の扱いを定めた部分。経費精算の締め切り・申請の遅れ。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "a94d81bc5315f388": {
+   "chunk_id": "expenses:a4",
+   "context": "経費精算規程の第4条で、領収書の添付、領収書を紛失したときの支払証明書での代用とその上限、インボイスの登録番号を定めた部分。レシート紛失・証憑。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "a2d05d5436fb39ab": {
+   "chunk_id": "expenses:a5",
+   "context": "経費精算規程の第5条で、経費の申請額に応じた承認者（所属長・部長・担当役員）を定めた部分。経費の決裁者・承認ルート・金額ごとの承認。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "b49d4d3189541a3b": {
+   "chunk_id": "expenses:a6",
+   "context": "経費精算規程の第6条で、社外の人との打合せの飲食費を会議費とする1人あたりの上限と、超えた場合は接待交際費になることを定めた部分。打ち合わせの食事代・会食。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "3dd8ea3bb4a961f5": {
+   "chunk_id": "expenses:a7",
+   "context": "経費精算規程の第7条で、接待交際費の事前申請と部長承認、1人あたりの上限、二次会の不負担、精算時の記載事項を定めた部分。接待・会食・飲み会の費用。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "9237292559fb699d": {
+   "chunk_id": "expenses:a8",
+   "context": "経費精算規程の第8条で、各自で買って精算できる消耗品の金額と、それ以上のものやPC周辺機器・ソフトウェアは総務部か情報システム部が買うことを定めた部分。備品の購入。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "4fbfea5a6c708d51": {
+   "chunk_id": "expenses:a9",
+   "context": "経費精算規程の第9条で、業務に必要な書籍を所属長の承認で買える上限額、会社の資産としての扱い、電子書籍も対象であることを定めた部分。技術書・参考書の購入。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "1804977ea2dc3ae8": {
+   "chunk_id": "helpdesk-faq:q1",
+   "context": "ITヘルプデスクのよくある質問のQ1で、パスワードを忘れたときの社内ポータルからの再設定と、認証アプリが使えないときの連絡先を説明した部分。パスワードリセット・ログインできない。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "7ada07acfcf64d05": {
+   "chunk_id": "helpdesk-faq:q2",
+   "context": "ITヘルプデスクのよくある質問のQ2で、認証アプリを入れたスマートフォンの機種変更のときの、新しい端末の登録と古い端末の削除の順番を説明した部分。スマホの買い替え・引き継ぎ。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "c45950d8c85995c5": {
+   "chunk_id": "helpdesk-faq:q3",
+   "context": "ITヘルプデスクのよくある質問のQ3で、パスワードを続けて間違えたときのアカウントのロックと解除までの時間を説明した部分。ログインのロック・入力ミス・締め出し。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "f0a83c1f18775997": {
+   "chunk_id": "helpdesk-faq:q4",
+   "context": "ITヘルプデスクのよくある質問のQ4で、VPNにつながらないときの確認の手順と、エラーコードE-809（証明書の期限切れ）の対処を説明した部分。社内ネットワークに接続できない。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "b7b2cfda9346021e": {
+   "chunk_id": "helpdesk-faq:q5",
+   "context": "ITヘルプデスクのよくある質問のQ5で、自宅のWi-Fiが遅いときは在宅勤務手当に通信費が含まれ、回線の変更は各自で行い、ルーターの貸し出しはないことを説明した部分。自宅のネット回線。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "2d2f3cab5ea70f46": {
+   "chunk_id": "helpdesk-faq:q6",
+   "context": "ITヘルプデスクのよくある質問のQ6で、会社PCに入れられるソフトウェアの許可リストと、リストにないソフトの利用申請と審査の期間を説明した部分。アプリのインストール・ツールの導入。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "57352db93727b5bc": {
+   "chunk_id": "helpdesk-faq:q7",
+   "context": "ITヘルプデスクのよくある質問のQ7で、PCが故障したときの連絡と、代わりのPCを当日中に用意できる条件、データの扱いを説明した部分。パソコンの故障・代替機・修理。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "698eaac4a7e3487b": {
+   "chunk_id": "helpdesk-faq:q8",
+   "context": "ITヘルプデスクのよくある質問のQ8で、貸与するディスプレイの台数と、2台目を借りるときの承認と申請を説明した部分。モニターの追加・デュアルディスプレイ。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "fab771e8b14faa7f": {
+   "chunk_id": "remote-work:a1",
+   "context": "リモートワーク規程の第1条で、自宅などで働くリモートワーク（在宅勤務）について定める目的を述べた部分。テレワーク・在宅ワークの総則。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "909a45050675501d": {
+   "chunk_id": "remote-work:a2",
+   "context": "リモートワーク規程の第2条で、在宅勤務できる人（入社後一定期間を過ぎた正社員・契約社員、試用期間中の扱い）を定めた部分。テレワークの対象者・新入社員。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "1402ba0fbc56b5bb": {
+   "chunk_id": "remote-work:a3",
+   "context": "リモートワーク規程の第3条で、在宅勤務の事前の申請と承認、週あたりの上限日数と例外を定めた部分。テレワークの回数・頻度・申請方法・在宅の日数制限。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "067cfddbd6e0043a": {
+   "chunk_id": "remote-work:a4",
+   "context": "リモートワーク規程の第4条で、在宅勤務で働いてよい場所（自宅・届け出た場所）と、公共の場所や海外での勤務を認めないことを定めた部分。テレワークの場所・ワーケーション。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "8f9386e796b28deb": {
+   "chunk_id": "remote-work:a5",
+   "context": "リモートワーク規程の第5条で、在宅勤務中の打刻と、チャットで連絡がとれる状態を保つこと、離席時のステータスを定めた部分。テレワーク中の勤怠・連絡・中抜け。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "5391e070fbecc114": {
+   "chunk_id": "remote-work:a6",
+   "context": "リモートワーク規程の第6条で、在宅勤務手当の額（通信費・電気代の補助を含む）と、在宅の日数が多い場合の通勤手当の扱いを定めた部分。テレワーク手当・光熱費・交通費。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "7879060972aca94d": {
+   "chunk_id": "remote-work:a7",
+   "context": "リモートワーク規程の第7条で、会社が貸すPC・ディスプレイ・ヘッドセットと、自宅用の机・椅子の購入費の補助を定めた部分。テレワークの備品・在宅環境の整備費用。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "9f327406f889077b": {
+   "chunk_id": "remote-work:a8",
+   "context": "リモートワーク規程の第8条で、在宅勤務での会社PCの使用、VPN接続、画面ののぞき見防止と印刷の禁止を定めた部分。テレワークのセキュリティ・私用PC・情報漏洩対策。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "acb84a98e92387d1": {
+   "chunk_id": "security:a1",
+   "context": "情報セキュリティ規程の第1条で、会社の情報資産を守るために従業員が守ることを定める目的を述べた部分。セキュリティのルールの総則。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "e97760360c5f3ce6": {
+   "chunk_id": "security:a10",
+   "context": "情報セキュリティ規程の第10条で、業務で知った情報をSNSに投稿しないことと、会社の公式アカウントの運用者を定めた部分。ソーシャルメディア・SNSへの書き込み。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "dc4ec48282b4837f": {
+   "chunk_id": "security:a2",
+   "context": "情報セキュリティ規程の第2条で、会社の情報を4つの機密区分に分け、顧客の個人情報や未公開の財務情報を最も高い区分とすることを定めた部分。機密情報の分類・格付け。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "28d4b8518b93eb36": {
+   "chunk_id": "security:a3",
+   "context": "情報セキュリティ規程の第3条で、パスワードの長さと文字の組み合わせ、使い回しの禁止、管理ツールの使用、変更の時期を定めた部分。パスワードの作り方・強度・ルール。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "25743cb9e166776d": {
+   "chunk_id": "security:a4",
+   "context": "情報セキュリティ規程の第4条で、社内システムとクラウドへのログインに認証アプリによる多要素認証を必須とし、SMSの認証を使わないことを定めた部分。2段階認証・MFA・ワンタイムパスワード。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "601e3b71cfe6cf7f": {
+   "chunk_id": "security:a5",
+   "context": "情報セキュリティ規程の第5条で、会社PCを社外へ持ち出すときの暗号化と画面ロックの確認、移動中に手元から離さないことを定めた部分。ノートPCの持ち歩き・外出時の注意。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "7bfaf3bf670124da": {
+   "chunk_id": "security:a6",
+   "context": "情報セキュリティ規程の第6条で、会社の端末・記憶媒体・書類をなくしたり盗まれたりしたときの、ヘルプデスクへのすぐの報告と連絡先を定めた部分。PCの紛失・置き忘れ・盗難。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "e41f70b36b9267e1": {
+   "chunk_id": "security:a7",
+   "context": "情報セキュリティ規程の第7条で、USBメモリなど外部記憶媒体の原則禁止と、必要なときは会社が貸す暗号化された媒体を使うことを定めた部分。データの持ち出し・外付けの記録媒体。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "509e235ecc81ae86": {
+   "chunk_id": "security:a8",
+   "context": "情報セキュリティ規程の第8条で、社外へのファイル送付は指定のファイル共有サービスを使いメール添付をしないこと、社外宛てメールの宛先確認を定めた部分。誤送信防止・添付ファイル。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "3136d08d402fa513": {
+   "chunk_id": "security:a9",
+   "context": "情報セキュリティ規程の第9条で、業務で使える生成AIサービスの条件と、機密情報や顧客の個人情報を許可のないAIに入力しないこと、出力の確認を定めた部分。AIチャット・対話型AIの利用ルール。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "d93d78a10bc53c94": {
+   "chunk_id": "training:a1",
+   "context": "研修・資格取得支援規程の第1条で、外部研修と資格取得を会社が支援する目的を述べた部分。能力開発・スキルアップ支援の総則。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "3df03d638a453ae4": {
+   "chunk_id": "training:a2",
+   "context": "研修・資格取得支援規程の第2条で、業務に関係する外部研修・セミナーの参加費を会社が負担する上限と承認者、受講を勤務時間とすることを定めた部分。研修費・勉強会・講習会。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "71479ee6f2026f63": {
+   "chunk_id": "training:a3",
+   "context": "研修・資格取得支援規程の第3条で、会社指定の資格に合格したときの受験料の支給と、資格の区分ごとの合格祝金の額、申請の期限を定めた部分。資格手当・合格報奨金・試験代。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "6a2a722380585e14": {
+   "chunk_id": "training:a4",
+   "context": "研修・資格取得支援規程の第4条で、会社が契約したオンライン学習サービスは無料で使え、個人契約の学習サービスは補助しないことを定めた部分。eラーニング・オンライン講座。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "e31bbbca607eb79b": {
+   "chunk_id": "training:a5",
+   "context": "研修・資格取得支援規程の第5条で、資格取得の支援を受けた人が早く自己都合で退職したときに合格祝金を返す決まりを定めた部分。祝金の返金・退職時の返還。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "bc2ec8326446e9cd": {
+   "chunk_id": "travel:a1",
+   "context": "出張旅費規程の第1条で、業務で出張するときの旅費の取扱いを定める目的を述べた部分。出張費・旅費規程の総則。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "cd4de6ee1965d7c8": {
+   "chunk_id": "travel:a2",
+   "context": "出張旅費規程の第2条で、出張にあたる距離の基準と、それより近い移動（近距離移動）は交通費の実費だけを経費精算することを定めた部分。外出・近場の移動・出張の範囲。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "db0ea5c703d01d2c": {
+   "chunk_id": "travel:a3",
+   "context": "出張旅費規程の第3条で、出張申請書の提出期限と所属長の承認、海外出張での部長承認の期限を定めた部分。出張の事前申請・出張届・いつまでに申請するか。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "6af798f5b8fcd28b": {
+   "chunk_id": "travel:a4",
+   "context": "出張旅費規程の第4条で、出張から戻った後の出張報告書の提出期限を定めた部分。出張報告・帰着後の報告。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "343f14fa64fa1c06": {
+   "chunk_id": "travel:a5",
+   "context": "出張旅費規程の第5条で、出張の交通費の支給方法と、新幹線・飛行機の座席の等級、グリーン車とタクシーを使える条件を定めた部分。乗車券・特急・座席クラス。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "617e65e08bbe4399": {
+   "chunk_id": "travel:a6",
+   "context": "出張旅費規程の第6条で、出張の宿泊費の上限額を役職と地域（大都市・その他）別に定め、上限を超えた場合の負担を定めた部分。ホテル代・宿代・宿泊料金の上限。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "4b401da87fcf0f91": {
+   "chunk_id": "travel:a7",
+   "context": "出張旅費規程の第7条で、日帰り出張と宿泊出張の日当の額を役職別に定め、近い日帰りには日当がないことを定めた部分。出張手当・食事代の手当。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "31116465c3d2a68b": {
+   "chunk_id": "travel:a8",
+   "context": "出張旅費規程の第8条で、海外出張の宿泊費・日当は別表によることと、危険な地域への出張を原則認めないことを定めた部分。海外渡航・外国出張。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "58d01c519189439a": {
+   "chunk_id": "travel:a9",
+   "context": "出張旅費規程の第9条で、出張旅費の精算の期限、ICカードの交通費の証明のしかた、宿泊の領収書、期限後の申請の扱いを定めた部分。出張費の精算・交通系IC・レシート。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "5502a43f7d3c5c77": {
+   "chunk_id": "work-rules:a1",
+   "context": "就業規則の第1条で、規則の目的（労働条件や服務規律などを定めること）を述べた部分。会社のルール・勤務のきまりの総則。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "44ca5e332bbd1d53": {
+   "chunk_id": "work-rules:a10",
+   "context": "就業規則の第10条で、1日の所定労働時間と始業・終業・休憩の時刻、時刻の変更を定めた部分。勤務時間帯・定時・お昼休み・出社時間。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "0f68651405e3e9a2": {
+   "chunk_id": "work-rules:a11",
+   "context": "就業規則の第11条で、開発・企画部門のフレックスタイム制のコアタイム、フレキシブルタイム、清算期間を定めた部分。フレックス・出勤時間の自由・働く時間帯。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "8c6669f717f8a9bd": {
+   "chunk_id": "work-rules:a12",
+   "context": "就業規則の第12条で、会社の休日（土日・祝日・年末年始など）を定めた部分。休みの日・カレンダー・年末年始休暇・公休。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "5dd9d32cf087936b": {
+   "chunk_id": "work-rules:a13",
+   "context": "就業規則の第13条で、時間外労働（残業）の事前申請、月・年の上限時間、深夜労働の原則禁止を定めた部分。残業時間の上限・36協定・夜遅くの勤務。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "5a04e0d41f9a208a": {
+   "chunk_id": "work-rules:a2",
+   "context": "就業規則の第2条で、この規則が正社員に適用され、契約社員・パート社員には別の規程が適用されることを定めた部分。対象者・雇用形態・アルバイト。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "7eb6b01b43020c15": {
+   "chunk_id": "work-rules:a20",
+   "context": "就業規則の第20条で、年次有給休暇の付与日数（勤続年数ごとの表）、半日・時間単位での取得、翌年度への繰越しを定めた部分。有給・有休・年休の日数。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "fcd1eaf04b6ab2e5": {
+   "chunk_id": "work-rules:a21",
+   "context": "就業規則の第21条で、年次有給休暇の申請の時期と、当日に休む場合の連絡のしかたを定めた部分。有給の取り方・急な休み・病欠の連絡。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "4967c77c62d7b94f": {
+   "chunk_id": "work-rules:a22",
+   "context": "就業規則の第22条で、結婚・配偶者の出産・家族の死亡などで取れる有給の特別休暇の日数と取得期限を定めた部分。慶弔休暇・忌引き・結婚休暇。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "119cecfef0b2c04e": {
+   "chunk_id": "work-rules:a23",
+   "context": "就業規則の第23条で、勤続の節目に与えるリフレッシュ休暇と旅行券、取得できる期間を定めた部分。永年勤続の休み・長期休暇・ご褒美休暇。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "94984b5830f94a35": {
+   "chunk_id": "work-rules:a30",
+   "context": "就業規則の第30条で、副業・兼業の事前の届出と承認、会社が禁止・制限する場合、労働時間の報告を定めた部分。ダブルワーク・兼業の許可・複業。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "7d69149a72ca6117": {
+   "chunk_id": "work-rules:a31",
+   "context": "就業規則の第31条で、遅刻・早退・欠勤するときの所属長への連絡と勤怠システムでの届出を定めた部分。寝坊・体調不良で休む・遅れるときの連絡。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  },
+  "e230c7010b2aec54": {
+   "chunk_id": "work-rules:intro",
+   "context": "『就業規則（抜粋）』の冒頭で、この文書が架空の会社ミナトソフトの就業規則から問い合わせの多い条文を抜き出したものだと説明している部分。社内ルール・勤務規則の概要。",
+   "generator": "claude-opus-5-5（開発時に CONTEXT_USER の指示で生成し保存）",
+   "prompt_version": "ctx-v1",
+   "created": "2026-12-09T09:00:00+09:00"
+  }
+ }
+}

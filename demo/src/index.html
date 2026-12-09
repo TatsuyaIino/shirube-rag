@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shirube 社内規程RAG</title>
+<meta name="claude:search" content="社内規程に答えるRAG（検索拡張生成）のデモ。質問すると、キーワード検索とベクトル検索の候補がどう統合・並べ替えされ、どの条文を根拠に回答したかを、順位の流れの図と朱色の引用印で確かめられる。評価結果、仕組みの解説、文書とチャンク、ソースコードも見られる。社内FAQボットやナレッジ検索のポートフォリオ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+/*__STYLE__*/
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end}
+.brand{display:flex;gap:14px;align-items:center}
+.seal{flex:none;width:46px;height:46px;border:3px solid var(--red);color:var(--red);border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:22px;transform:rotate(-4deg)}
+.lead{margin:6px 0 0;color:var(--muted);max-width:62ch}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px}
+nav.tabs a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav.tabs a:hover{background:var(--panel)}
+nav.tabs a[aria-current=page]:hover{background:var(--ink)}
+.loadbar{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--muted)}
+.loadbar .track{flex:1;height:6px;background:var(--panel);border-radius:3px;overflow:hidden;max-width:420px}
+.loadbar .fill{height:100%;width:0;background:var(--red);transition:width .2s}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <div class="brand"><div class="seal" aria-hidden="true">導</div><h1>Shirube（しるべ）社内規程アシスタント</h1></div>
+      <p class="lead">社内規程を検索し、条文を引用して答えるRAGのデモです。検索の各段（キーワード・ベクトル・統合・並べ替え）と、回答の根拠の検証を、この画面で確かめられます。</p>
+    </div>
+    <nav class="tabs" aria-label="表示の切り替え">
+      <a href="#ask" data-view="ask">質問する</a>
+      <a href="#eval" data-view="eval">評価</a>
+      <a href="#how" data-view="how">仕組み</a>
+      <a href="#docs" data-view="docs">文書</a>
+      <a href="#code" data-view="code">コード</a>
+    </nav>
+    <div class="loadbar" id="loadbar"><span id="loadtext">検索モデルを読み込んでいます…</span><div class="track"><div class="fill" id="loadfill"></div></div></div>
+  </div>
+</header>
+
+<main>
+<style>
+.view[hidden]{display:none}
+.askform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.askform input{font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);min-height:50px}
+.btn{border:0;border-radius:8px;padding:12px 20px;min-height:44px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn:hover{background:var(--red)}
+.btn:disabled{opacity:.45;cursor:wait}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.chip:hover{border-color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-size:15px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:8px 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.check{display:inline-flex;gap:8px;align-items:center;min-height:40px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--red)}
+.status{margin-top:12px;font-size:14px;color:var(--muted);min-height:22px}
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:18px;align-items:start}
+@media(max-width:900px){.result{grid-template-columns:minmax(0,1fr)}.result .flowbox{order:-1}}
+.answer{border-top:3px solid var(--ink);padding-top:14px}
+.answer .q{font-weight:700;font-size:18px;margin:0 0 10px}
+.sent{margin:0 0 10px;font-size:17px}
+.stamp{display:inline-grid;place-items:center;min-width:30px;height:26px;padding:0 6px;margin-left:6px;border:2px solid var(--red);color:var(--red);border-radius:4px;font-size:13px;font-weight:700;vertical-align:2px;cursor:pointer;background:var(--bg)}
+.stamp:hover,.stamp.on{background:var(--red);color:var(--bg)}
+.abstain{background:var(--redbg);border-radius:8px;padding:14px 16px}
+.verdict{font-size:14px;margin:12px 0;padding:8px 12px;border-radius:6px;background:var(--panel)}
+.verdict.bad{background:var(--redbg)}
+.verdict b.okw{color:var(--ok)}
+.sources{margin-top:16px;display:grid;gap:10px}
+.src{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
+.src.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.src .path{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.src .lab{color:var(--red);font-weight:700}
+.md table{border-collapse:collapse;margin:6px 0;font-size:14px}
+.md th,.md td{border:1px solid var(--line);padding:4px 8px;text-align:left;white-space:nowrap}
+.md p{margin:4px 0}.md ul,.md ol{margin:4px 0;padding-left:1.4em}
+.flowbox{border:1px solid var(--line);border-radius:10px;padding:14px 14px 10px}
+.flowhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.fig{position:relative;min-height:340px;height:420px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font-size:13px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:3px;margin-right:4px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+</style>
+<section class="view band" id="view-ask" data-view="ask">
+  <div class="wrap">
+    <form class="askform" id="askform">
+      <label class="sr" for="q" hidden>質問</label>
+      <input id="q" name="q" autocomplete="off" placeholder="例: 大阪出張のホテル代はいくらまで出ますか？" maxlength="300">
+      <button class="btn" id="askbtn" type="submit" disabled>質問する</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div class="opts">
+      <span>検索: <span class="seg" id="mode"><button type="button" data-mode="hybrid" aria-pressed="true">ハイブリッド</button><button type="button" data-mode="bm25" aria-pressed="false">キーワード</button><button type="button" data-mode="dense" aria-pressed="false">ベクトル</button></span></span>
+      <label class="check"><input type="checkbox" id="optctx" checked> 文脈を使う（Contextual Retrieval）</label>
+      <label class="check"><input type="checkbox" id="optrr" checked> Claudeで並べ直す</label>
+    </div>
+    <div class="status" id="status" role="status"></div>
+    <div class="result">
+      <div class="answer" id="answer"><p class="muted">検索モデルを読み込むと、最初の例の結果をここに表示します。</p></div>
+      <div class="flowbox">
+        <div class="flowhead"><b style="color:var(--ink)">候補の順位の流れ</b><span id="timings"></span></div>
+        <div class="fig" id="flow"><svg id="flowsvg" role="img" aria-label="検索の各段での候補の順位"></svg></div>
+        <div class="legend"><span><i style="background:var(--red)"></i>回答で引用した条文</span><span><i style="background:var(--ink)"></i>回答に渡した上位5件</span><span><i style="background:var(--line)"></i>そのほかの候補</span></div>
+      </div>
+    </div>
+    <p class="note">文書は架空の会社「株式会社ミナトソフト」の社内規程（10文書・77チャンク）です。検索はこの画面の中だけで動き、並べ直しと回答の作成だけ Claude を呼びます。</p>
+  </div>
+</section>
+
+<style>
+.evhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+@media(max-width:800px){.evhead{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px}
+.figs div{border-top:3px solid var(--ink);padding-top:6px}
+.figs .num{font-size:clamp(34px,5vw,54px);line-height:1}
+.figs .red{color:var(--red)}
+.figs div.redl{border-color:var(--red)}
+.bars{margin-top:22px;border-top:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 4.2em 4.2em 4.2em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bar .lab{line-height:1.35}
+.bar .tr{height:18px;background:var(--panel);border-radius:2px;position:relative}
+.bar .tr span{position:absolute;inset:0 auto 0 0;background:var(--muted);border-radius:2px}
+.bar.best .tr span{background:var(--red)}
+.bar.browser .lab::after{content:"ブラウザ版";margin-left:6px;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar.head{font-weight:700;color:var(--muted);font-size:13px}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 3.6em 3.6em;}.bar .tr,.bar .v.x{display:none}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.run{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:16px}
+.run .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meter{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin-top:10px}
+.meter span{display:block;height:100%;width:0;background:var(--red)}
+.caveat{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin-top:14px}
+</style>
+<section class="view band" id="view-eval" data-view="eval" hidden>
+  <div class="wrap">
+    <div class="evhead">
+      <div><h2 id="evtitle">評価</h2><p class="muted" id="evsub"></p></div>
+      <div class="figs" id="evfigs"></div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <p class="caveat">評価データは、架空の規程10文書に対して作った質問64問（答えられる54問・範囲外10問）です。文脈（Contextual Retrieval）の文と評価の質問は、どちらも開発中にClaudeが作りました。部品ごとの効果を比べるための小さなセットで、実際の社内文書での精度を約束するものではありません。固定長チャンクは、正解の節と少しでも重なれば当たりとしています（固定長に有利な数え方）。</p>
+    <div class="grid2">
+      <div><h3>質問の種類ごとの1位の正答率</h3><div class="scroll"><table class="t" id="tagtable"></table></div></div>
+      <div><h3>範囲外の質問を断れるか</h3><p class="small muted" id="absub"></p><div class="scroll"><table class="t" id="abstable"></table></div></div>
+    </div>
+    <div class="grid2">
+      <div><h3>一番よい設定で1位を外した質問</h3><div class="scroll"><table class="t" id="misstable"></table></div></div>
+      <div><h3>回答まで通した評価（Python版・LLMなし）</h3><div class="scroll"><table class="t" id="anstable"></table></div><p class="small muted">「抜粋」は、LLMを使わずに上位の抜粋から質問に近い文を返す基準の作り方です。</p></div>
+    </div>
+    <div class="run">
+      <h3>この画面で測り直す</h3>
+      <p class="small muted">ブラウザ版の検索（1段目）で54問を解き直し、Python版の数字と並べます。同じ部品を移植しているので、同じ数字になるはずです。</p>
+      <div class="row"><button class="btn" id="runlocal" disabled>1段目を測る（数秒）</button></div>
+      <div class="scroll"><table class="t" id="localtable"></table></div>
+    </div>
+    <div class="run">
+      <h3>Claudeの回答まで測る</h3>
+      <p class="small muted">質問ごとに Claude を1回呼び、回答に必要な事実（金額・日数など）が入っているか、正しい条文を引用したか、根拠の検証を通ったか、範囲外を断れたかを数えます。結果は実行のたびに少し変わることがあります。</p>
+      <div class="row"><button class="btn" id="runllm10" disabled>12問で測る</button><button class="btn ghost" id="runllmall" disabled>64問すべて</button><button class="btn ghost" id="runstop" hidden>止める</button><span class="small muted" id="llmstatus"></span></div>
+      <div class="meter"><span id="llmmeter"></span></div>
+      <div class="scroll"><table class="t" id="llmtable"></table></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.metro{position:relative;height:250px;margin-top:10px}
+.metro>svg{position:absolute;inset:0;width:100%;height:100%}
+.metro svg text{font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:16px}
+.step{border-top:3px solid var(--ink);padding-top:10px}
+.step h3{display:flex;gap:10px;align-items:baseline}
+.step h3 .num{color:var(--red);font-size:26px}
+.step p{margin:6px 0;font-size:15px}
+.step .m{font-size:14px;color:var(--muted)}
+.cmp{margin-top:28px}
+</style>
+<section class="view band" id="view-how" data-view="how" hidden>
+  <div class="wrap">
+    <h2>質問から回答まで、6つの駅を通ります</h2>
+    <p class="muted">それぞれの段で何をして、なぜ必要で、どう確かめたか。数字は「評価」の結果です。</p>
+    <div class="metro" id="metro"><svg id="metrosvg" role="img" aria-label="RAGの処理の流れ"></svg></div>
+    <div class="steps" id="steps"></div>
+    <div class="cmp">
+      <h3>Python版（API）とブラウザ版（このデモ）の違い</h3>
+      <div class="scroll"><table class="t" id="cmptable"></table></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.docs{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.docs{grid-template-columns:minmax(0,1fr)}}
+.doclist{display:grid;gap:6px;align-content:start}
+.doclist button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;cursor:pointer;min-height:44px}
+.doclist button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--red)}
+.doclist small{display:block;color:var(--muted)}
+.chunk{border-bottom:1px solid var(--line);padding:12px 0}
+.chunk .id{font-size:13px;font-weight:700;color:var(--red)}
+.chunk .ctx{font-size:14px;background:var(--panel);border-radius:6px;padding:6px 10px;margin:6px 0}
+.chunk .ctx b{font-weight:700}
+.upload{border:2px dashed var(--line);border-radius:10px;padding:14px;margin-top:10px;font-size:14px}
+.upload input{font-size:14px;max-width:100%}
+</style>
+<section class="view band" id="view-docs" data-view="docs" hidden>
+  <div class="wrap">
+    <h2>文書とチャンク</h2>
+    <p class="muted">見出しの木にそって条文ごとに分け（構造チャンク）、各チャンクに「文書の中での位置づけ」の文（文脈）を付けて索引に入れています。</p>
+    <div class="docs">
+      <div>
+        <div class="doclist" id="doclist"></div>
+        <div class="upload">
+          <b>自分の文書を足す</b>
+          <p class="muted" style="margin:4px 0 8px">.md か .txt（1MBまで）。この画面の中だけで索引に入り、保存はされません。Claudeを呼べるときは、各チャンクの文脈もClaudeが書きます。</p>
+          <input type="file" id="upfile" accept=".md,.txt,text/markdown,text/plain">
+          <div class="small" id="upstatus" role="status"></div>
+        </div>
+      </div>
+      <div id="chunkview"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.code{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.code{grid-template-columns:minmax(0,1fr)}}
+.files{display:grid;gap:2px;align-content:start;max-height:70vh;overflow:auto}
+.files button{text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:14px;min-height:36px}
+.files button[aria-pressed=true]{background:var(--panel);font-weight:700}
+.files small{color:var(--muted)}
+.codebox{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.codebox pre{margin:0;padding:12px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:70vh;overflow:auto;tab-size:4}
+</style>
+<section class="view band" id="view-code" data-view="code" hidden>
+  <div class="wrap">
+    <h2>ソースコード</h2>
+    <p class="muted">Python版（API・評価・テスト）と、このブラウザ版のエンジン。ブラウザ版はPython版と同じ結果になるかを自動で確かめています（parity_test.mjs）。</p>
+    <div class="code">
+      <div class="files" id="files"></div>
+      <div class="codebox"><div class="codebar"><b id="codename">ファイルを選んでください</b><button class="btn ghost" id="copycode" type="button">コピー</button></div><pre><code id="codetext"></code></pre></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+<footer class="band"><div class="wrap">Shirube 0.1.0 — 個人開発のデモ。文書と評価データは架空のものです。埋め込みは Ruri v3-30m（Apache-2.0）を蒸留した静的モデル、検索の結果はPython版と同じになるよう移植しています。</div></footer>
+
+<script type="module">
+/*__SCRIPT__*/
+</script>
+</body>
+</html>

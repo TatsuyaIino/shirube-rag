@@ -1,0 +1,64 @@
+{"id": "q01", "question": "テレワークは週に何日までできますか？", "gold": ["remote-work:a3"], "answerable": true, "expected": ["週3日"], "tags": ["言い換え"]}
+{"id": "q02", "question": "在宅勤務の手当はいくらもらえますか？", "gold": ["remote-work:a6"], "answerable": true, "expected": ["5,000円"], "tags": []}
+{"id": "q03", "question": "近所のカフェで仕事をしてもいいですか？", "gold": ["remote-work:a4"], "answerable": true, "expected": ["認めない"], "tags": ["言い換え"]}
+{"id": "q04", "question": "家で使う机と椅子を買ったら補助はありますか？", "gold": ["remote-work:a7"], "answerable": true, "expected": ["3万円"], "tags": []}
+{"id": "q05", "question": "海外にいる家族のところからリモートワークできますか？", "gold": ["remote-work:a4"], "answerable": true, "expected": ["認めない"], "tags": ["紛らわしい"]}
+{"id": "q06", "question": "入社したばかりでも在宅勤務できますか？", "gold": ["remote-work:a2"], "answerable": true, "expected": ["3か月"], "tags": ["条件"]}
+{"id": "q07", "question": "大阪出張のホテル代はいくらまで出ますか？一般社員です。", "gold": ["travel:a6"], "answerable": true, "expected": ["12,000円"], "tags": ["表", "言い換え"]}
+{"id": "q08", "question": "部長が名古屋に泊まりで出張する場合、宿泊費の上限はいくらですか？", "gold": ["travel:a6"], "answerable": true, "expected": ["16,000円"], "tags": ["表"]}
+{"id": "q09", "question": "出張の申請はいつまでに出せばいいですか？", "gold": ["travel:a3"], "answerable": true, "expected": ["5営業日前"], "tags": []}
+{"id": "q10", "question": "海外出張はどれくらい前に承認をもらう必要がありますか？", "gold": ["travel:a3"], "answerable": true, "expected": ["20営業日前"], "tags": ["紛らわしい"]}
+{"id": "q11", "question": "日帰り出張でも日当は出ますか？", "gold": ["travel:a7"], "answerable": true, "expected": ["100km", "1,000円"], "tags": ["表", "条件"]}
+{"id": "q12", "question": "新幹線のグリーン車に乗ってもいいですか？", "gold": ["travel:a5"], "answerable": true, "expected": ["部長以上", "3時間以上"], "tags": ["条件"]}
+{"id": "q13", "question": "出張の電車代をSuicaで払ったとき、領収書はいりますか？", "gold": ["travel:a9"], "answerable": true, "expected": ["利用履歴"], "tags": ["言い換え"]}
+{"id": "q14", "question": "出張の費用はいつまでに精算すればいいですか？", "gold": ["travel:a9"], "answerable": true, "expected": ["10営業日以内"], "tags": ["紛らわしい"]}
+{"id": "q15", "question": "隣の市の取引先に行ったときの電車代は出張扱いになりますか？", "gold": ["travel:a2"], "answerable": true, "expected": ["50km"], "tags": ["条件"]}
+{"id": "q16", "question": "取引先とのランチ代はいくらまでなら会議費になりますか？", "gold": ["expenses:a6"], "answerable": true, "expected": ["5,000円"], "tags": ["言い換え"]}
+{"id": "q17", "question": "接待の費用は一人いくらまで出ますか？", "gold": ["expenses:a7"], "answerable": true, "expected": ["15,000円"], "tags": []}
+{"id": "q18", "question": "領収書をなくしてしまいました。どうすればいいですか？", "gold": ["expenses:a4"], "answerable": true, "expected": ["支払証明書"], "tags": ["言い換え"]}
+{"id": "q19", "question": "立て替えた経費はいつまでに申請すればいいですか？", "gold": ["expenses:a3"], "answerable": true, "expected": ["翌月10日"], "tags": ["紛らわしい"]}
+{"id": "q20", "question": "10万円の経費の承認は誰がしますか？", "gold": ["expenses:a5"], "answerable": true, "expected": ["部長"], "tags": ["表", "紛らわしい"]}
+{"id": "q21", "question": "仕事で使う本を自分で買ってもいいですか？", "gold": ["expenses:a9"], "answerable": true, "expected": ["5,000円"], "tags": ["言い換え"]}
+{"id": "q22", "question": "1万5千円のキーボードを自分で買って精算できますか？", "gold": ["expenses:a8"], "answerable": true, "expected": ["情報システム部"], "tags": ["条件"]}
+{"id": "q23", "question": "パスワードは何文字以上にする必要がありますか？", "gold": ["security:a3"], "answerable": true, "expected": ["12文字以上"], "tags": []}
+{"id": "q24", "question": "ChatGPTに顧客の情報を入れてもいいですか？", "gold": ["security:a9"], "answerable": true, "expected": ["入力してはならない"], "tags": ["言い換え"]}
+{"id": "q25", "question": "会社のノートPCを電車に置き忘れました。どうすればいいですか？", "gold": ["security:a6"], "answerable": true, "expected": ["4321"], "tags": ["言い換え"]}
+{"id": "q26", "question": "USBメモリでデータを持ち歩いてもいいですか？", "gold": ["security:a7"], "answerable": true, "expected": ["暗号化USBメモリ"], "tags": []}
+{"id": "q27", "question": "取引先に資料をメールに添付して送ってもいいですか？", "gold": ["security:a8"], "answerable": true, "expected": ["ファイル共有サービス"], "tags": []}
+{"id": "q28", "question": "二段階認証にSMSを使ってもいいですか？", "gold": ["security:a4"], "answerable": true, "expected": ["SMS"], "tags": ["言い換え"]}
+{"id": "q29", "question": "パスワードを忘れたときはどうすればいいですか？", "gold": ["helpdesk-faq:q1"], "answerable": true, "expected": ["認証アプリ"], "tags": []}
+{"id": "q30", "question": "スマホを買い替えるとき、認証アプリはどうすればいいですか？", "gold": ["helpdesk-faq:q2"], "answerable": true, "expected": ["新しい端末を追加"], "tags": ["言い換え"]}
+{"id": "q31", "question": "VPNで E-809 というエラーが出ます。", "gold": ["helpdesk-faq:q4"], "answerable": true, "expected": ["証明書の期限切れ"], "tags": []}
+{"id": "q32", "question": "パスワードを何回か間違えてログインできなくなりました。", "gold": ["helpdesk-faq:q3"], "answerable": true, "expected": ["30分"], "tags": ["言い換え"]}
+{"id": "q33", "question": "新しいソフトを入れたいときの手続きを教えてください。", "gold": ["helpdesk-faq:q6"], "answerable": true, "expected": ["ソフトウェア利用申請"], "tags": ["言い換え"]}
+{"id": "q34", "question": "PCが壊れたら、その日のうちに代わりのPCはもらえますか？", "gold": ["helpdesk-faq:q7"], "answerable": true, "expected": ["午後3時"], "tags": ["条件"]}
+{"id": "q35", "question": "モニターをもう1台借りることはできますか？", "gold": ["helpdesk-faq:q8"], "answerable": true, "expected": ["備品貸与申請"], "tags": ["言い換え"]}
+{"id": "q36", "question": "有給休暇は入社してからいつ、何日もらえますか？", "gold": ["work-rules:a20"], "answerable": true, "expected": ["6か月", "10日"], "tags": []}
+{"id": "q37", "question": "勤続3年半だと有給は何日もらえますか？", "gold": ["work-rules:a20"], "answerable": true, "expected": ["14日"], "tags": ["表", "言い換え"]}
+{"id": "q38", "question": "有給を1時間単位で取ることはできますか？", "gold": ["work-rules:a20"], "answerable": true, "expected": ["5日"], "tags": ["条件"]}
+{"id": "q39", "question": "残業は月に何時間までできますか？", "gold": ["work-rules:a13"], "answerable": true, "expected": ["45時間"], "tags": ["言い換え"]}
+{"id": "q40", "question": "フレックスのコアタイムは何時から何時までですか？", "gold": ["work-rules:a11"], "answerable": true, "expected": ["午前11時", "午後3時"], "tags": []}
+{"id": "q41", "question": "結婚したら休暇はもらえますか？", "gold": ["work-rules:a22"], "answerable": true, "expected": ["5日"], "tags": ["紛らわしい"]}
+{"id": "q42", "question": "結婚のお祝い金はいくらですか？", "gold": ["condolence:a2"], "answerable": true, "expected": ["30,000円"], "tags": ["言い換え", "紛らわしい"]}
+{"id": "q43", "question": "祖母が亡くなったときの弔慰金はいくらですか？", "gold": ["condolence:a3"], "answerable": true, "expected": ["10,000円"], "tags": ["表"]}
+{"id": "q44", "question": "副業をしたいのですが、手続きは必要ですか？", "gold": ["work-rules:a30"], "answerable": true, "expected": ["副業・兼業届"], "tags": []}
+{"id": "q45", "question": "男性も育休を取れますか？", "gold": ["childcare:s1"], "answerable": true, "expected": ["産後パパ育休"], "tags": ["言い換え"]}
+{"id": "q46", "question": "子どもが熱を出したときに使える休みはありますか？", "gold": ["childcare:s3"], "answerable": true, "expected": ["5日"], "tags": ["言い換え"]}
+{"id": "q47", "question": "時短勤務は子どもが何歳になるまで使えますか？", "gold": ["childcare:s2"], "answerable": true, "expected": ["小学校3年生"], "tags": ["言い換え"]}
+{"id": "q48", "question": "親の介護のために長く休むことはできますか？", "gold": ["childcare:s4"], "answerable": true, "expected": ["93日"], "tags": ["言い換え", "紛らわしい"]}
+{"id": "q49", "question": "応用情報技術者に受かったらお祝い金は出ますか？", "gold": ["training:a3"], "answerable": true, "expected": ["30,000円"], "tags": ["表", "言い換え"]}
+{"id": "q50", "question": "資格のお祝い金をもらってすぐ辞めたら、返さないといけませんか？", "gold": ["training:a5"], "answerable": true, "expected": ["1年以内"], "tags": ["言い換え"]}
+{"id": "q51", "question": "外部セミナーの参加費は会社が出してくれますか？", "gold": ["training:a2"], "answerable": true, "expected": ["5万円"], "tags": []}
+{"id": "q52", "question": "請求書は何年保存しなければいけませんか？", "gold": ["documents:a2"], "answerable": true, "expected": ["7年"], "tags": ["表"]}
+{"id": "q53", "question": "社外秘の紙の資料はどうやって捨てればいいですか？", "gold": ["documents:a4"], "answerable": true, "expected": ["シュレッダー"], "tags": []}
+{"id": "q54", "question": "リフレッシュ休暇はいつもらえますか？", "gold": ["work-rules:a23"], "answerable": true, "expected": ["勤続5年"], "tags": []}
+{"id": "u01", "question": "社員食堂の営業時間は何時から何時までですか？", "gold": [], "answerable": false, "expected": [], "tags": ["範囲外"]}
+{"id": "u02", "question": "会社の駐車場は使えますか？", "gold": [], "answerable": false, "expected": [], "tags": ["範囲外"]}
+{"id": "u03", "question": "退職金はいくらもらえますか？", "gold": [], "answerable": false, "expected": [], "tags": ["範囲外"]}
+{"id": "u04", "question": "健康診断の再検査の費用は会社が出してくれますか？", "gold": [], "answerable": false, "expected": [], "tags": ["範囲外"]}
+{"id": "u05", "question": "ボーナスはいつ支給されますか？", "gold": [], "answerable": false, "expected": [], "tags": ["範囲外"]}
+{"id": "u06", "question": "社員旅行はいつありますか？", "gold": [], "answerable": false, "expected": [], "tags": ["範囲外"]}
+{"id": "u07", "question": "インフルエンザの予防接種に補助はありますか？", "gold": [], "answerable": false, "expected": [], "tags": ["範囲外", "紛らわしい"]}
+{"id": "u08", "question": "名刺はどうやって注文すればいいですか？", "gold": [], "answerable": false, "expected": [], "tags": ["範囲外"]}
+{"id": "u09", "question": "株式報酬の制度はありますか？", "gold": [], "answerable": false, "expected": [], "tags": ["範囲外"]}
+{"id": "u10", "question": "転勤の希望はどこに出せばいいですか？", "gold": [], "answerable": false, "expected": [], "tags": ["範囲外"]}

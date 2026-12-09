@@ -1,0 +1,12 @@
+{
+  "teacher": "cl-nagoya/ruri-v3-30m",
+  "license": "Apache-2.0（Ruri v3）",
+  "vocab_size": 102400,
+  "dims": 128,
+  "dtype": "int8 + per-dim scale",
+  "pooling": "mean",
+  "normalize": true,
+  "tokenizer": "SentencePiece Unigram（Ruri v3の元のもの）",
+  "mapped": 102384,
+  "rows": 102384
+}

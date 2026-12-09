@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.cache/
+.env
+.venv/
+demo/site/
+demo/parity_expected.json
+models/*/distilled_tokenizer.json
+.pytest_cache/
+.ruff_cache/
+models/ruri-v3-30m-static-64/
+models/ruri-v3-30m-static-256/
+models/*/vocab.json
