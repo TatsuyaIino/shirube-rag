@@ -112,18 +112,24 @@ function extractJson(text) {
   return JSON.parse(body.slice(a, b + 1));
 }
 
-async function callClaude(prompt, tier = "default") {
+async function callClaude(prompt, tier = "default", ms = 90000) {
   if (!S.sample) throw Object.assign(new Error("Claudeを呼べません"), { code: "unavailable" });
+  // 返事が来ないまま画面が止まらないよう、時間を区切る（最初の呼び出しは利用の確認が出るので長めに）
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms);
   try {
-    const r = await S.sample(prompt, { modelTier: tier });
+    const r = await S.sample(prompt, { modelTier: tier, signal: ctl.signal });
     return r.text || "";
   } catch (e) {
+    if (ctl.signal.aborted) throw Object.assign(new Error("Claudeの返事が時間内に届きませんでした"), { code: "timeout" });
     if (e && e.code === "not_granted") {
       S.sample = null;
       S.sampleState = "denied";
       updateClaudeUi();
     }
     throw e;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
