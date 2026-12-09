@@ -46,7 +46,7 @@ Beyond producing a plausible answer, it lets you see **what happened at each ret
 
 > [!NOTE]
 > The public demo runs in **extractive mode and never calls an LLM such as the Claude API**. Keyword search, vector search, RRF fusion and the grounding check all run inside your browser, and answers are the sentences from the top articles that are closest to the question (no server, no API key). Nothing you type is sent anywhere.
-> Reranking and answers by Claude are only available in the version hosted on claude.ai (private).
+> Without a reranker, the public demo also cannot decline out-of-scope questions: it shows the closest articles even for questions the rules do not cover. Reranking and answers by Claude (including that out-of-scope check) are only available in the version hosted on claude.ai (private).
 
 On every push to main, GitHub Actions (`.github/workflows/pages.yml`) builds the demo with `python demo/build.py --public` and publishes it to GitHub Pages.
 
@@ -244,6 +244,7 @@ bash scripts/docker_smoke_test.sh shirube       # check the API
 
 - Answers, reranking and context regeneration that call an LLM (Claude API, Azure OpenAI). Tests use a scripted fake LLM.
 - The parts of the browser demo that call Claude (reranking, answers, contexts for added documents, answer evaluation). They only work inside claude.ai and could not be checked in the development environment; falling back to extractive answers when Claude is unavailable has been checked. The public demo on GitHub Pages is the extractive mode that does not use these parts.
+- The public demo cannot decline out-of-scope questions (that check uses the rerank score and the LLM), so it shows the closest articles even for questions the rules do not cover. Signals available without a reranker (vector similarity, BM25 score, word overlap) were compared on the evaluation set, but some out-of-scope questions (e.g. the staff cafeteria's opening hours) could not be told apart from answerable ones.
 
 **Current limits**
 

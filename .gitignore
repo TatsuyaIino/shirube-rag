@@ -11,3 +11,6 @@ models/*/distilled_tokenizer.json
 models/ruri-v3-30m-static-64/
 models/ruri-v3-30m-static-256/
 models/*/vocab.json
+
+# パッケージを入れたときにできる情報
+*.egg-info/

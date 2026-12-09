@@ -277,7 +277,7 @@ function renderAnswer(q, r, report, top, note, isAuto) {
       ? `<div class="verdict bad"><b>根拠の検証: 要確認</b><br>${issues.map(esc).join("<br>")}</div>`
       : `<div class="verdict"><b class="okw">根拠の検証: 問題なし</b>（引用・数字・本文との重なりを確認）</div>`;
   }
-  html += `<p class="small muted">回答の作り方: ${esc(r.generator)}${PUBLIC ? "（公開デモは LLM を使いません）" : isAuto ? "（Claudeを呼ばない例）" : ""}${note ? `<br>${esc(note)}` : ""}</p>`;
+  html += `<p class="small muted">回答の作り方: ${esc(r.generator)}${PUBLIC ? "（公開デモは LLM を使わず、範囲外の質問を断る判定もしません。条文が質問に合っているかは引用元で確かめてください）" : isAuto ? "（Claudeを呼ばない例）" : ""}${note ? `<br>${esc(note)}` : ""}</p>`;
   const cited = new Set(r.sentences.flatMap((s) => s.chunk_ids));
   html += `<div class="sources">${top.map((h, i) => `<div class="src${cited.has(h.chunk.chunk_id) ? " on" : ""}" id="src-${i + 1}"><div class="path"><span class="lab">S${i + 1}</span><span>${esc(h.chunk.path)}</span><span>${esc(h.chunk.chunk_id)}</span></div>${md(h.chunk.text)}</div>`).join("")}</div>`;
   $("#answer").innerHTML = html;
@@ -493,7 +493,7 @@ function renderHow() {
     ["答えて確かめる", "引用つき回答と根拠の検証", "上位5件だけを Claude に渡し、文ごとに根拠の記号を付けたJSONで答えさせる。回答の数字が引用元にあるか、引用が実在するか、本文と重なるかをプログラムで確かめる。", "LLMの回答をそのまま信じず、問題があれば「要確認」として人が見られるようにするため。", "Python版のテストで、架空の数字（15,000円など）を必ず見つけることを確かめている。"],
   ];
   if (PUBLIC) {
-    steps[4][2] += " 公開デモでは、この段は行いません。";
+    steps[4][2] += " 公開デモでは、この段は行いません（そのため範囲外の質問を断る判定も動きません）。";
     steps[5][2] += " 公開デモでは Claude を呼ばず、上位の条文から質問に近い文を抜き出して答えます（根拠の検証は同じように行います）。";
   }
   $("#steps").innerHTML = steps.map(([t, sub, what, why, m], i) => `<div class="step"><h3><span class="num">${i + 1}</span>${esc(t)}<span class="small muted">${esc(sub)}</span></h3><p>${esc(what)}</p><p><b>なぜ:</b> ${esc(why)}</p><p class="m">${esc(m)}</p></div>`).join("");
@@ -676,7 +676,7 @@ async function boot() {
 
   if (PUBLIC) {
     $("#modebar").hidden = false;
-    $("#asknote").textContent = "文書は架空の会社「株式会社ミナトソフト」の社内規程（10文書・77チャンク）です。公開デモでは、検索も回答もすべてこのブラウザの中で動きます（LLM は使いません）。";
+    $("#asknote").textContent = "文書は架空の会社「株式会社ミナトソフト」の社内規程（10文書・77チャンク）です。公開デモでは、検索も回答もすべてこのブラウザの中で動きます（LLM は使いません）。規程にない質問を断る判定はリランクと LLM で行うため、ここでは動かず、近い条文をそのまま示します。";
     $("#optrr").closest("label").hidden = true;
   } else {
     const getSample = window.claude && typeof window.claude.use === "function" ? Promise.resolve(window.claude.use("sample")).catch(() => null) : Promise.resolve(null);
@@ -692,7 +692,9 @@ async function boot() {
     ["data/chunks.json", "data/contexts.json", "data/docs.json", "data/questions.json", "data/eval.json", "src/files.json", "model/manifest.json"].map(fetchJson),
   );
   Object.assign(S, { chunks, baseChunks: chunks, contexts, docs, questions, evalData, files });
-  const ex = ["大阪出張のホテル代はいくらまで出ますか？一般社員です。", "テレワークは週に何日までできますか？", "VPNでE-809のエラーが出ます", "子どもが熱を出したときに使える休みはありますか？", "取引先とのランチ代はいくらまでなら会議費になりますか？", "社員食堂の営業時間は？"];
+  const ex = ["大阪出張のホテル代はいくらまで出ますか？一般社員です。", "テレワークは週に何日までできますか？", "VPNでE-809のエラーが出ます", "子どもが熱を出したときに使える休みはありますか？", "取引先とのランチ代はいくらまでなら会議費になりますか？"];
+  // 範囲外の例は、断る判定（リランクの点数と LLM）が動く claude.ai 上の版だけで出す
+  if (!PUBLIC) ex.push("社員食堂の営業時間は？");
   $("#chips").innerHTML = ex.map((q) => `<button type="button" class="chip">${esc(q)}</button>`).join("");
   $("#chips").addEventListener("click", (e) => {
     const b = e.target.closest(".chip");

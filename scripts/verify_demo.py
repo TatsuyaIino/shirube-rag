@@ -6,7 +6,7 @@
 
 確かめること（PC 1280×900 とスマートフォン 390×844・タッチ操作）
 - ログインなしで開け、検索モデルを読み込んで最初の例の回答が出る
-- 「公開デモ（抜粋モード）」の表示があり、Claude を使う操作が出ていない
+- 「公開デモ（抜粋モード）」の表示があり、Claude を使う操作と、範囲外の質問の例（断る判定が動かないため）が出ていない
 - 例の質問を押すと、回答・根拠の印・根拠の検証・候補の順位の図が出る
 - 評価の画面で「1段目を測る」を押すと、5 つの設定すべてが Python 版と一致する
 - 仕組み・文書・コードの画面が開ける
@@ -38,6 +38,7 @@ def check(page, url: str, kind: str, shots: Path | None) -> dict:
     page.wait_for_function("() => document.querySelector('#loadbar')?.hidden === true && document.querySelector('.sent, .abstain')", timeout=120_000)
     result["mode_banner"] = page.locator("#modebar").is_visible() and "抜粋モード" in page.locator("#modebar").inner_text()
     result["claude_option_hidden"] = not page.locator("#optrr").is_visible()
+    result["no_out_of_scope_example"] = not any("社員食堂" in t for t in page.locator(".chip").all_inner_texts())
 
     chip = page.locator(".chip").nth(1)  # テレワークは週に何日までできますか？
     chip.tap() if kind == "phone" else chip.click()
@@ -67,7 +68,7 @@ def check(page, url: str, kind: str, shots: Path | None) -> dict:
     result["code_viewer"] = True
     result["page_errors"] = errors
     result["ok"] = (
-        result["http_status"] == 200 and result["mode_banner"] and result["claude_option_hidden"] and result["citation_stamps"] > 0
+        result["http_status"] == 200 and result["mode_banner"] and result["claude_option_hidden"] and result["no_out_of_scope_example"] and result["citation_stamps"] > 0
         and result["grounding_shown"] and result["rank_flow_boxes"] > 0 and result["browser_eval_matches_python"] == 5
         and result["how_stations"] == 6 and result["doc_chunks_shown"] > 0 and not errors
     )
