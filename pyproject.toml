@@ -25,7 +25,7 @@ Repository = "https://github.com/TatsuyaIino/shirube-rag"
 [project.optional-dependencies]
 # Ruri v3 本体とクロスエンコーダ（精度重視の full プロファイル）。torch が入るので重い
 full = ["sentence-transformers>=3"]
-dev = ["pytest>=8", "ruff>=0.5"]
+dev = ["pytest>=8", "ruff==0.17.6"]
 # 静的埋め込みを作り直すとき（scripts/build_static_model.py）
 distill = ["model2vec[distill]>=0.4", "sentence-transformers>=3"]
 
