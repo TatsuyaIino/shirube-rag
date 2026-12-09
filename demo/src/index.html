@@ -29,6 +29,9 @@ nav.tabs a[aria-current=page]:hover{background:var(--ink)}
 .loadbar .track{flex:1;height:6px;background:var(--panel);border-radius:3px;overflow:hidden;max-width:420px}
 .loadbar .fill{height:100%;width:0;background:var(--red);transition:width .2s}
 .loadbar[hidden]{display:none}
+.modebar{grid-column:1/-1;border:1.5px solid var(--red);background:var(--redbg);border-radius:8px;padding:10px 14px;font-size:15px}
+.modebar[hidden]{display:none}
+.modebar b{color:var(--red)}
 @media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band top">
@@ -42,6 +45,7 @@ nav.tabs a[aria-current=page]:hover{background:var(--ink)}
       <a href="#docs" data-view="docs">文書</a>
       <a href="#code" data-view="code">コード</a>
     </nav>
+    <div class="modebar" id="modebar" role="note" hidden><b>公開デモ（抜粋モード）</b>：このページは Claude API などの LLM を使いません。キーワード検索・ベクトル検索・RRF による統合・根拠の検証はすべてブラウザの中で動き、回答は上位の条文から質問に近い文をそのまま表示します。ログインは不要で、入力した内容はどこにも送られません。</div>
     <div class="loadbar" id="loadbar"><span id="loadtext">検索モデルを読み込んでいます…</span><div class="track"><div class="fill" id="loadfill"></div></div></div>
   </div>
 </header>
@@ -116,7 +120,7 @@ nav.tabs a[aria-current=page]:hover{background:var(--ink)}
         <div class="legend"><span><i style="background:var(--red)"></i>回答で引用した条文</span><span><i style="background:var(--ink)"></i>回答に渡した上位5件</span><span><i style="background:var(--line)"></i>そのほかの候補</span></div>
       </div>
     </div>
-    <p class="note">文書は架空の会社「株式会社ミナトソフト」の社内規程（10文書・77チャンク）です。検索はこの画面の中だけで動き、並べ直しと回答の作成だけ Claude を呼びます。</p>
+    <p class="note" id="asknote">文書は架空の会社「株式会社ミナトソフト」の社内規程（10文書・77チャンク）です。検索はこの画面の中だけで動き、並べ直しと回答の作成だけ Claude を呼びます。</p>
   </div>
 </section>
 
@@ -266,7 +270,7 @@ table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums;whi
 <style>
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 </style>
-<footer class="band"><div class="wrap">Shirube 0.1.0 — 個人開発のデモ。文書と評価データは架空のものです。埋め込みは Ruri v3-30m（Apache-2.0）を蒸留した静的モデル、検索の結果はPython版と同じになるよう移植しています。</div></footer>
+<footer class="band"><div class="wrap">Shirube 0.1.0 — 個人開発のデモ。文書と評価データは架空のものです。埋め込みは Ruri v3-30m（Apache-2.0）を蒸留した静的モデル、検索の結果はPython版と同じになるよう移植しています。ソースコード：<a href="https://github.com/TatsuyaIino/shirube-rag">github.com/TatsuyaIino/shirube-rag</a></div></footer>
 
 <script type="module">
 /*__SCRIPT__*/

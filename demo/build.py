@@ -117,8 +117,12 @@ def build_code() -> None:
     write_json(SITE / "src" / "files.json", listed)
 
 
-def build_page() -> None:
+def build_page(public: bool = False) -> None:
     page = (SRC / "index.html").read_text(encoding="utf-8")
+    if public:
+        # 公開デモ（GitHub Pages）：LLM を呼ばない抜粋モード。画面にもそう明記される
+        page = page.replace("<title>Shirube 社内規程RAG</title>", "<title>Shirube 社内規程RAG（公開デモ）</title>")
+        page = page.replace('<script type="module">', '<script>window.SHIRUBE_PUBLIC = true;</script>\n<script type="module">', 1)
     css = (SRC / "style.css").read_text(encoding="utf-8")
     js = (SRC / "engine.js").read_text(encoding="utf-8") + "\n" + (SRC / "app.js").read_text(encoding="utf-8")
     assert "</script" not in js and "</style" not in css
@@ -162,7 +166,12 @@ def build_parity(docs, chunks, contexts, questions) -> None:
     })
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+
+    ap = argparse.ArgumentParser(description="ブラウザ版デモのファイルを作る")
+    ap.add_argument("--public", action="store_true", help="公開デモ（LLM を呼ばない抜粋モード）として作る")
+    args = ap.parse_args(argv)
     docs = load_directory(ROOT / "data" / "docs")
     chunks = chunk_documents(docs)
     contexts = Contextualizer(None, ContextStore(ROOT / "data" / "contexts.json")).contextualize(docs, chunks)
@@ -174,7 +183,7 @@ def main() -> int:
     build_code()
     build_parity(docs, chunks, contexts, questions)
     if (SRC / "app.js").exists():
-        build_page()
+        build_page(public=args.public)
     total = sum(p.stat().st_size for p in SITE.rglob("*") if p.is_file())
     print(f"demo/site: {sum(1 for p in SITE.rglob('*') if p.is_file())} ファイル, {total / 1e6:.1f} MB")
     return 0

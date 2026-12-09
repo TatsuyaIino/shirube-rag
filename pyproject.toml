@@ -42,3 +42,7 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 ignore = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+# SearchConfig は frozen dataclass（変更できない）なので、引数の既定値に使ってよい
+extend-immutable-calls = ["shirube.pipeline.SearchConfig"]

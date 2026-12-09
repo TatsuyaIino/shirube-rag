@@ -5,7 +5,9 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const pct = (x) => `${Math.round(x * 100)}%`;
 const f3 = (x) => (x == null ? "—" : Number(x).toFixed(3));
 
-const S = { chunks: [], baseChunks: [], contexts: {}, docs: [], questions: [], evalData: null, retriever: null, embedder: null, sample: null, sampleState: "wait", mode: "hybrid", busy: false, stop: false, files: [] };
+// 公開デモ（GitHub Pages）では window.SHIRUBE_PUBLIC が true になり、Claude を一切呼ばない（抜粋モード）
+const PUBLIC = window.SHIRUBE_PUBLIC === true;
+const S = { chunks: [], baseChunks: [], contexts: {}, docs: [], questions: [], evalData: null, retriever: null, embedder: null, sample: null, sampleState: PUBLIC ? "public" : "wait", mode: "hybrid", busy: false, stop: false, files: [] };
 
 // 文書の短い名前（図のラベル用）
 const SHORT = { "work-rules": "就業規則", "remote-work": "在宅勤務", travel: "出張旅費", expenses: "経費精算", security: "情報セキュ", "helpdesk-faq": "ヘルプFAQ", childcare: "育児介護", condolence: "慶弔", training: "研修", documents: "文書管理" };
@@ -244,7 +246,13 @@ async function ask(q, { useClaude = true } = {}) {
     renderFlow(trace, reranked, top.map((h) => h.chunk.chunk_id), cited);
     renderAnswer(q, result, report, top, note, !useClaude);
     $("#timings").textContent = Object.entries(times).map(([k, v]) => `${{ bm25: "キーワード", dense: "ベクトル", rerank: "並べ直し", answer: "回答" }[k]} ${v < 1000 ? `${Math.max(1, Math.round(v))}ms` : `${(v / 1000).toFixed(1)}秒`}`).join("・");
-    status.textContent = !useClaude ? "最初の例は Claude を呼ばずに、抜粋で答えています。「質問する」を押すと Claude が答えます。" : `完了（${((performance.now() - t0) / 1000).toFixed(1)}秒）`;
+    const done = `完了（${((performance.now() - t0) / 1000).toFixed(1)}秒）`;
+    const why = PUBLIC ? "公開デモは抜粋モードです（LLM を使いません）。"
+      : S.sampleState === "denied" ? "Claude を呼ぶ許可がないため、抜粋で答えています。"
+      : S.sampleState === "none" ? "この画面では Claude を呼べないため、抜粋で答えています。"
+      : !useClaude ? "最初の例は Claude を呼ばずに、抜粋で答えています。「質問する」を押すと Claude が答えます。"
+      : !S.sample ? "Claude に接続できていないため、抜粋で答えています。" : "";
+    status.textContent = why ? `${done}。${why}` : done;
   } catch (e) {
     status.textContent = `うまく動きませんでした: ${e.message || e}`;
   } finally {
@@ -269,7 +277,7 @@ function renderAnswer(q, r, report, top, note, isAuto) {
       ? `<div class="verdict bad"><b>根拠の検証: 要確認</b><br>${issues.map(esc).join("<br>")}</div>`
       : `<div class="verdict"><b class="okw">根拠の検証: 問題なし</b>（引用・数字・本文との重なりを確認）</div>`;
   }
-  html += `<p class="small muted">回答の作り方: ${esc(r.generator)}${isAuto ? "（Claudeを呼ばない例）" : ""}${note ? `<br>${esc(note)}` : ""}</p>`;
+  html += `<p class="small muted">回答の作り方: ${esc(r.generator)}${PUBLIC ? "（公開デモは LLM を使いません）" : isAuto ? "（Claudeを呼ばない例）" : ""}${note ? `<br>${esc(note)}` : ""}</p>`;
   const cited = new Set(r.sentences.flatMap((s) => s.chunk_ids));
   html += `<div class="sources">${top.map((h, i) => `<div class="src${cited.has(h.chunk.chunk_id) ? " on" : ""}" id="src-${i + 1}"><div class="path"><span class="lab">S${i + 1}</span><span>${esc(h.chunk.path)}</span><span>${esc(h.chunk.chunk_id)}</span></div>${md(h.chunk.text)}</div>`).join("")}</div>`;
   $("#answer").innerHTML = html;
@@ -484,12 +492,16 @@ function renderHow() {
     ["並べ直す", "リランク", "上位20件を、質問と組にして1件ずつ判定するモデル（クロスエンコーダ）か Claude で並べ直す。点数が低ければ「見つからない」と答える。", "1段目は速さのために質問と文書を別々にベクトル化するので、細かい違いを見落とす。", `ハイブリッド（静的128）${h("hybrid128-ctx")} → ${h("hybrid128-ctx-rerank")}。範囲外の見分けは AUC ${E && by["hybrid-ruri-ctx-rerank"] ? E.runs.find((r) => r.key === "hybrid-ruri-ctx-rerank").abstention?.auc?.toFixed(2) ?? "—" : "—"}。`],
     ["答えて確かめる", "引用つき回答と根拠の検証", "上位5件だけを Claude に渡し、文ごとに根拠の記号を付けたJSONで答えさせる。回答の数字が引用元にあるか、引用が実在するか、本文と重なるかをプログラムで確かめる。", "LLMの回答をそのまま信じず、問題があれば「要確認」として人が見られるようにするため。", "Python版のテストで、架空の数字（15,000円など）を必ず見つけることを確かめている。"],
   ];
+  if (PUBLIC) {
+    steps[4][2] += " 公開デモでは、この段は行いません。";
+    steps[5][2] += " 公開デモでは Claude を呼ばず、上位の条文から質問に近い文を抜き出して答えます（根拠の検証は同じように行います）。";
+  }
   $("#steps").innerHTML = steps.map(([t, sub, what, why, m], i) => `<div class="step"><h3><span class="num">${i + 1}</span>${esc(t)}<span class="small muted">${esc(sub)}</span></h3><p>${esc(what)}</p><p><b>なぜ:</b> ${esc(why)}</p><p class="m">${esc(m)}</p></div>`).join("");
   drawMetro(steps.map((s) => s[0]));
-  $("#cmptable").innerHTML = `<tr><th></th><th>Python版（API・評価）</th><th>ブラウザ版（このデモ）</th></tr>` + [
+  $("#cmptable").innerHTML = `<tr><th></th><th>Python版（API・評価）</th><th>${PUBLIC ? "公開デモ（このページ・抜粋モード）" : "ブラウザ版（このデモ）"}</th></tr>` + [
     ["ベクトル", "Ruri v3-30m 本体（256次元）", "Ruri v3 を蒸留した静的埋め込み（128次元・int8・約13MB）。語のベクトルの平均で計算"],
-    ["並べ直し", "クロスエンコーダ（japanese-reranker xsmall, MIT）。点数で範囲外も判定", "Claude に候補20件を渡して並べ直す"],
-    ["回答", "Claude API（Anthropic）または Azure OpenAI。キーがなければ抜粋", "この画面から Claude を呼ぶ。呼べなければ抜粋"],
+    ["並べ直し", "クロスエンコーダ（japanese-reranker xsmall, MIT）。点数で範囲外も判定", PUBLIC ? "行わない（Claude による並べ直しは claude.ai 上の版だけ）" : "Claude に候補20件を渡して並べ直す"],
+    ["回答", "Claude API（Anthropic）または Azure OpenAI。キーがなければ抜粋", PUBLIC ? "抜粋（上位の条文から質問に近い文を選ぶ）。LLM は使わない" : "この画面から Claude を呼ぶ。呼べなければ抜粋"],
     ["1位の正答率", by["hybrid-ruri-ctx-rerank"] ? f3(by["hybrid-ruri-ctx-rerank"]["hit@1"]) : "—", `1段目 ${h("hybrid128-ctx")}（並べ直す前）`],
     ["動く場所", "FastAPI（Docker）。トークン認証つき", "ブラウザの中だけ（検索）。Python版と同じ結果になるかを自動テストで確認"],
   ].map((r) => `<tr>${r.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join("")}</tr>`).join("");
@@ -605,7 +617,7 @@ function updateClaudeUi() {
   const ok = !!S.sample;
   $("#optrr").disabled = !ok;
   ["#runllm10", "#runllmall"].forEach((s) => ($(s).disabled = !ok || !S.retriever || S.busy));
-  const note = { wait: "Claude に接続しています…", denied: "Claude を呼ぶ許可がないため、回答は抜粋で表示します。", none: "この画面では Claude を呼べないため、回答は抜粋で表示します（検索はすべて動きます）。" }[S.sampleState];
+  const note = { wait: "Claude に接続しています…", denied: "Claude を呼ぶ許可がないため、回答は抜粋で表示します。", none: "この画面では Claude を呼べないため、回答は抜粋で表示します（検索はすべて動きます）。", public: "公開デモは Claude API を使わない抜粋モードのため、この測定はできません（claude.ai 上の版でのみ動きます）。" }[S.sampleState];
   if (!ok && note && !S.busy) $("#llmstatus").textContent = note;
 }
 
@@ -662,12 +674,18 @@ async function boot() {
   $("#runllmall").addEventListener("click", () => runLlmEval(true));
   $("#runstop").addEventListener("click", () => (S.stop = true));
 
-  const getSample = window.claude && typeof window.claude.use === "function" ? Promise.resolve(window.claude.use("sample")).catch(() => null) : Promise.resolve(null);
-  getSample.then((s) => {
-    S.sample = s || null;
-    S.sampleState = s ? "ok" : "none";
-    updateClaudeUi();
-  });
+  if (PUBLIC) {
+    $("#modebar").hidden = false;
+    $("#asknote").textContent = "文書は架空の会社「株式会社ミナトソフト」の社内規程（10文書・77チャンク）です。公開デモでは、検索も回答もすべてこのブラウザの中で動きます（LLM は使いません）。";
+    $("#optrr").closest("label").hidden = true;
+  } else {
+    const getSample = window.claude && typeof window.claude.use === "function" ? Promise.resolve(window.claude.use("sample")).catch(() => null) : Promise.resolve(null);
+    getSample.then((s) => {
+      S.sample = s || null;
+      S.sampleState = s ? "ok" : "none";
+      updateClaudeUi();
+    });
+  }
   updateClaudeUi();
 
   const [chunks, contexts, docs, questions, evalData, files, manifest] = await Promise.all(

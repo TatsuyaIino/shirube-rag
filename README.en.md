@@ -3,6 +3,8 @@
 [日本語](README.md) | English
 
 [![ci](https://github.com/TatsuyaIino/shirube-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/TatsuyaIino/shirube-rag/actions/workflows/ci.yml)
+[![pages](https://github.com/TatsuyaIino/shirube-rag/actions/workflows/pages.yml/badge.svg)](https://github.com/TatsuyaIino/shirube-rag/actions/workflows/pages.yml)
+[![demo](https://img.shields.io/badge/demo-GitHub%20Pages-c8401f)](https://tatsuyaiino.github.io/shirube-rag/)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -11,6 +13,8 @@ Beyond producing a plausible answer, it lets you see **what happened at each ret
 
 > A personal portfolio project, designed, built and evaluated with the help of generative AI (Claude).
 > The documents and the evaluation set describe a fictional company, "Minato Soft" (10 Japanese policy documents).
+
+**▶ Live demo: <https://tatsuyaiino.github.io/shirube-rag/>** (no sign-in, works on desktop and phones; extractive mode, no LLM). The demo UI is in Japanese.
 
 ![Ask screen: answer with citations and the rank flow of candidates](docs/images/demo-ask.png)
 
@@ -38,18 +42,23 @@ Beyond producing a plausible answer, it lets you see **what happened at each ret
 
 ## Demo
 
+**Live demo: <https://tatsuyaiino.github.io/shirube-rag/>** (no sign-in; works on desktop and phones)
+
+> [!NOTE]
+> The public demo runs in **extractive mode and never calls an LLM such as the Claude API**. Keyword search, vector search, RRF fusion and the grounding check all run inside your browser, and answers are the sentences from the top articles that are closest to the question (no server, no API key). Nothing you type is sent anywhere.
+> Reranking and answers by Claude are only available in the version hosted on claude.ai (private).
+
+On every push to main, GitHub Actions (`.github/workflows/pages.yml`) builds the demo with `python demo/build.py --public` and publishes it to GitHub Pages.
+
 ### Run it locally (about a minute)
 
 ```bash
 git clone https://github.com/TatsuyaIino/shirube-rag.git
 cd shirube-rag
 pip install -e .
-python demo/build.py                       # builds the page and data into demo/site
+python demo/build.py --public              # builds the same page as the public demo (extractive mode) into demo/site
 python -m http.server 8000 -d demo/site    # then open http://localhost:8000
 ```
-
-All retrieval runs inside the browser (no server, no API key). This way no LLM is called, so answers are shown in "extractive" mode (the sentences closest to the question are taken from the top articles).
-Reranking and answers by Claude are available in the version hosted on claude.ai (currently private).
 
 ### What each screen shows
 
@@ -70,7 +79,7 @@ Reranking and answers by Claude are available in the version hosted on claude.ai
 <img src="docs/images/demo-mobile.png" alt="Mobile layout" width="22%">
 </p>
 
-All screenshots were taken in extractive mode, with no LLM call. The interface is in Japanese.
+All screenshots were taken from the public demo (extractive mode, no LLM call). The interface is in Japanese.
 
 ## Architecture
 
@@ -109,8 +118,8 @@ The rank, score and timing of every stage are recorded in a `SearchTrace` and sh
 | | Python (API, evaluation) | Browser (demo) |
 |---|---|---|
 | Vectors | Ruri v3-30m (256 dims) | Static embedding distilled from Ruri v3 (128 dims, int8, about 13 MB) |
-| Rerank | Cross-encoder (japanese-reranker xsmall) | Claude (claude.ai version only) |
-| Answer | Claude API / Azure OpenAI (extractive without a key) | Claude (claude.ai version only), extractive otherwise |
+| Rerank | Cross-encoder (japanese-reranker xsmall) | Not done in the public demo; reranking by Claude only in the claude.ai version |
+| Answer | Claude API / Azure OpenAI (extractive without a key) | Public demo: extractive (no LLM). claude.ai version: Claude, extractive if it cannot be called |
 | Parity | — | Tokenisation, tokenizer ids, vectors, chunks, search rankings and grounding checks all match the Python version (`demo/parity_test.mjs`) |
 
 ## Tech stack
@@ -234,7 +243,7 @@ bash scripts/docker_smoke_test.sh shirube       # check the API
 **Built, but not run against real API keys**
 
 - Answers, reranking and context regeneration that call an LLM (Claude API, Azure OpenAI). Tests use a scripted fake LLM.
-- The parts of the browser demo that call Claude (reranking, answers, contexts for added documents, answer evaluation). They only work inside claude.ai and could not be checked in the development environment; falling back to extractive answers when Claude is unavailable has been checked.
+- The parts of the browser demo that call Claude (reranking, answers, contexts for added documents, answer evaluation). They only work inside claude.ai and could not be checked in the development environment; falling back to extractive answers when Claude is unavailable has been checked. The public demo on GitHub Pages is the extractive mode that does not use these parts.
 
 **Current limits**
 

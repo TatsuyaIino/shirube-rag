@@ -3,6 +3,8 @@
 日本語 | [English](README.en.md)
 
 [![ci](https://github.com/TatsuyaIino/shirube-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/TatsuyaIino/shirube-rag/actions/workflows/ci.yml)
+[![pages](https://github.com/TatsuyaIino/shirube-rag/actions/workflows/pages.yml/badge.svg)](https://github.com/TatsuyaIino/shirube-rag/actions/workflows/pages.yml)
+[![demo](https://img.shields.io/badge/demo-GitHub%20Pages-c8401f)](https://tatsuyaiino.github.io/shirube-rag/)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -11,6 +13,8 @@
 
 > 個人開発のポートフォリオです。設計・実装・評価には生成AI（Claude）を使っています。
 > 文書と評価データは、架空の会社「株式会社ミナトソフト」の社内規程（10文書）です。
+
+**▶ 公開デモ：<https://tatsuyaiino.github.io/shirube-rag/>**（ログイン不要。PC・スマートフォン対応。LLM を使わない抜粋モード）
 
 ![質問の画面：回答と根拠、候補の順位の流れ](docs/images/demo-ask.png)
 
@@ -38,18 +42,23 @@
 
 ## デモ
 
+**公開デモ：<https://tatsuyaiino.github.io/shirube-rag/>**（ログイン不要。PC とスマートフォンで動きます）
+
+> [!NOTE]
+> 公開デモは **Claude API などの LLM を使わない「抜粋モード」** です。キーワード検索・ベクトル検索・RRF による統合・根拠の検証はすべてブラウザの中で動き、回答は上位の条文から質問に近い文をそのまま表示します（サーバーも API キーも使いません）。入力した内容はどこにも送られません。
+> Claude による並べ直しと回答は、claude.ai 上で動かしている版でだけ使えます（非公開）。
+
+公開デモは、main に push するたびに GitHub Actions（`.github/workflows/pages.yml`）が `python demo/build.py --public` で作り、GitHub Pages に公開します。
+
 ### 手元で動かす（約1分）
 
 ```bash
 git clone https://github.com/TatsuyaIino/shirube-rag.git
 cd shirube-rag
 pip install -e .
-python demo/build.py                       # 画面とデータを demo/site に作る
+python demo/build.py --public              # 公開デモと同じもの（抜粋モード）を demo/site に作る
 python -m http.server 8000 -d demo/site    # http://localhost:8000 を開く
 ```
-
-検索はすべてブラウザの中で動きます（サーバーもAPIキーも不要）。この方法では LLM を呼ばないので、回答は「抜粋」（上位の条文から質問に近い文を選ぶ方法）で表示されます。
-Claude による並べ直しと回答は、claude.ai 上で動かしている版で使えます（現在は非公開です）。
 
 ### 画面の見方
 
@@ -70,7 +79,7 @@ Claude による並べ直しと回答は、claude.ai 上で動かしている版
 <img src="docs/images/demo-mobile.png" alt="スマホの表示" width="22%">
 </p>
 
-画像はすべて LLM を呼ばない「抜粋」モードで撮影しています。
+画像はすべて公開デモ（LLM を呼ばない抜粋モード）で撮影しています。
 
 ## システム構成
 
@@ -109,8 +118,8 @@ flowchart LR
 | | Python 版（API・評価） | ブラウザ版（デモ） |
 |---|---|---|
 | ベクトル | Ruri v3-30m 本体（256次元） | Ruri v3 を蒸留した静的埋め込み（128次元・int8・約13MB） |
-| 並べ直し | クロスエンコーダ（japanese-reranker xsmall） | Claude（claude.ai 上の版のみ） |
-| 回答 | Claude API / Azure OpenAI（キーがなければ抜粋） | Claude（claude.ai 上の版のみ）。呼べなければ抜粋 |
+| 並べ直し | クロスエンコーダ（japanese-reranker xsmall） | 公開デモでは行わない。Claude による並べ直しは claude.ai 上の版のみ |
+| 回答 | Claude API / Azure OpenAI（キーがなければ抜粋） | 公開デモは抜粋（LLM を使わない）。claude.ai 上の版は Claude、呼べなければ抜粋 |
 | 一致の確認 | — | 分かち書き・トークナイザ・ベクトル・チャンク・検索順位・根拠の検証が Python 版と一致（`demo/parity_test.mjs`） |
 
 ## 採用技術
@@ -234,7 +243,7 @@ bash scripts/docker_smoke_test.sh shirube       # API の確認
 **作ったが、実際の API キーでは動かしていないもの**
 
 - LLM（Claude API・Azure OpenAI）を実際に呼ぶ回答・並べ直し・文脈の作り直し。テストは、決まった返事をする偽の LLM で行っています。
-- ブラウザ版で Claude を呼ぶ部分（並べ直し・回答・追加した文書の文脈・回答の評価）。claude.ai 上でだけ動く作りで、開発環境では確かめられていません。呼べないときに抜粋の回答へ切り替わることは確認済みです。
+- ブラウザ版で Claude を呼ぶ部分（並べ直し・回答・追加した文書の文脈・回答の評価）。claude.ai 上でだけ動く作りで、開発環境では確かめられていません。呼べないときに抜粋の回答へ切り替わることは確認済みです。公開デモ（GitHub Pages）はこの部分を使わない抜粋モードです。
 
 **現在の制約**
 
