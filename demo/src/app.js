@@ -414,7 +414,7 @@ function runLocalEval() {
   const rows = cfgs.map(([key, label, cfg]) => {
     const t = performance.now();
     const sc = qs.map((q) => retrievalScores(base.search(q.question, cfg).hits, q.gold));
-    const mean = (k) => sc.reduce((a, s) => a + s[k], 0) / sc.length;
+    const mean = (k) => Math.round((sc.reduce((a, s) => a + s[k], 0) / sc.length) * 1e4) / 1e4; // Python版と同じく小数4桁で丸める
     const py = by[key].scores;
     const same = [["hit1", "hit@1"], ["rec5", "recall@5"], ["mrr", "mrr"]].every(([a, b]) => Math.abs(mean(a) - py[b]) < 0.0006);
     return `<tr><td>${esc(label)}</td><td class="n">${f3(mean("hit1"))}</td><td class="n muted">${f3(py["hit@1"])}</td><td class="n">${f3(mean("rec5"))}</td><td class="n muted">${f3(py["recall@5"])}</td><td class="n">${f3(mean("mrr"))}</td><td class="n muted">${f3(py.mrr)}</td><td class="n">${same ? "一致" : "差あり"}</td><td class="n">${Math.round(performance.now() - t)}ms</td></tr>`;

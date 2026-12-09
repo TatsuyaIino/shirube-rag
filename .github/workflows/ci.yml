@@ -1,11 +1,19 @@
 name: ci
+
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   test:
+    name: test (Python ${{ matrix.python }})
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python: ["3.11", "3.12", "3.13"]
     steps:
@@ -13,24 +21,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: 依存を入れる（軽い構成。Ruri本体とリランクのモデルは使わない）
-        run: pip install -e ".[dev]"
-      - name: テスト
-        run: pytest -q
-      - name: 評価（軽い設定だけ）
-        run: python -m evals.run_eval --quick --out /tmp/reports
-  parity:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
+          cache: pip
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: pip install -e .
-      - name: ブラウザ版のファイルを作り、Python版と同じ結果か確かめる
-        run: |
-          python demo/build.py
-          node demo/parity_test.mjs
+      - name: Install (light profile / 軽い構成)
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check shirube evals tests demo/build.py scripts
+      - name: Tests (incl. Python/JS parity / ブラウザ版との一致を含む)
+        run: pytest -q -rA --junitxml=test-results.xml
+      - name: Retrieval evaluation (quick / 軽い設定)
+        run: python -m evals.run_eval --quick --out eval-quick
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-py${{ matrix.python }}
+          path: |
+            test-results.xml
+            eval-quick/
+
+  docker:
+    name: docker (build + API smoke test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image / イメージを作る
+        run: docker build -t shirube:ci .
+      - name: Smoke test the API / APIの確認
+        run: bash scripts/docker_smoke_test.sh shirube:ci

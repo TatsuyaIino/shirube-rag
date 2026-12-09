@@ -121,7 +121,7 @@ class SentenceTransformerEmbedder:
 
 
 class CachedEmbedder:
-    """同じ文のベクトルを何度も計算しないよう、ディスクに保存する（評価を速くするため）。"""
+    """文書のベクトルを何度も計算しないよう、ディスクに保存する（質問のベクトルは保存しない）。"""
 
     def __init__(self, inner: Embedder, cache_dir: str | Path) -> None:
         self.inner, self.dim, self.name = inner, inner.dim, inner.name
@@ -149,12 +149,8 @@ class CachedEmbedder:
         return np.stack(out) if out else np.zeros((0, self.dim), np.float32)
 
     def embed_query(self, text: str) -> np.ndarray:
-        p = self._key("q", text)
-        if p.exists():
-            return np.load(p)
-        v = self.inner.embed_query(text)
-        np.save(p, v)
-        return v
+        # 質問は毎回ちがう文なので保存しない（評価の時間も、実際と同じく毎回計算した値になる）
+        return self.inner.embed_query(text)
 
 
 class VectorIndex:

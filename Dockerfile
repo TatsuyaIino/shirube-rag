@@ -1,6 +1,7 @@
 # 軽い構成（静的埋め込み + LLMの並べ直し）。精度重視の full にするときは
 #   docker build --build-arg EXTRAS=full -t shirube:full .
-FROM python:3.13-slim
+ARG BASE_IMAGE=python:3.13-slim
+FROM ${BASE_IMAGE}
 ARG EXTRAS=""
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

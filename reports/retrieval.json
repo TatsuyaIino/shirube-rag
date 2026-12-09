@@ -1,6 +1,6 @@
 {
  "meta": {
-  "run_at": "2026-12-09T09:26:25+09:00",
+  "run_at": "2026-12-09T12:34:23+09:00",
   "version": "0.1.0",
   "python": "3.13.18",
   "machine": "Linux x86_64（CPUのみ）",
@@ -874,7 +874,7 @@
     "mrr": 0.7904,
     "ndcg@5": 0.8129
    },
-   "latency_ms_median": 0.12,
+   "latency_ms_median": 0.1,
    "context_chars_mean": 1385,
    "per_question": [
     {
@@ -1750,7 +1750,7 @@
     "mrr": 0.7531,
     "ndcg@5": 0.8019
    },
-   "latency_ms_median": 0.14,
+   "latency_ms_median": 0.08,
    "context_chars_mean": 1354,
    "per_question": [
     {
@@ -2626,7 +2626,7 @@
     "mrr": 0.7345,
     "ndcg@5": 0.7514
    },
-   "latency_ms_median": 0.28,
+   "latency_ms_median": 0.16,
    "context_chars_mean": 484,
    "per_question": [
     {
@@ -3502,7 +3502,7 @@
     "mrr": 0.8068,
     "ndcg@5": 0.8295
    },
-   "latency_ms_median": 0.47,
+   "latency_ms_median": 0.42,
    "context_chars_mean": 486,
    "per_question": [
     {
@@ -4378,7 +4378,7 @@
     "mrr": 0.6622,
     "ndcg@5": 0.7007
    },
-   "latency_ms_median": 0.31,
+   "latency_ms_median": 0.19,
    "context_chars_mean": 525,
    "per_question": [
     {
@@ -5254,7 +5254,7 @@
     "mrr": 0.6865,
     "ndcg@5": 0.7291
    },
-   "latency_ms_median": 0.23,
+   "latency_ms_median": 0.2,
    "context_chars_mean": 526,
    "per_question": [
     {
@@ -6130,7 +6130,7 @@
     "mrr": 0.8329,
     "ndcg@5": 0.8647
    },
-   "latency_ms_median": 0.44,
+   "latency_ms_median": 0.21,
    "context_chars_mean": 531,
    "per_question": [
     {
@@ -7006,7 +7006,7 @@
     "mrr": 0.7823,
     "ndcg@5": 0.8173
    },
-   "latency_ms_median": 0.18,
+   "latency_ms_median": 0.08,
    "context_chars_mean": 528,
    "per_question": [
     {
@@ -7882,7 +7882,7 @@
     "mrr": 0.8303,
     "ndcg@5": 0.8534
    },
-   "latency_ms_median": 0.07,
+   "latency_ms_median": 0.05,
    "context_chars_mean": 524,
    "per_question": [
     {
@@ -8758,7 +8758,7 @@
     "mrr": 0.834,
     "ndcg@5": 0.8559
    },
-   "latency_ms_median": 0.13,
+   "latency_ms_median": 0.07,
    "context_chars_mean": 525,
    "per_question": [
     {
@@ -9634,7 +9634,7 @@
     "mrr": 0.9815,
     "ndcg@5": 0.9863
    },
-   "latency_ms_median": 0.19,
+   "latency_ms_median": 14.23,
    "context_chars_mean": 538,
    "per_question": [
     {
@@ -10510,7 +10510,7 @@
     "mrr": 0.7787,
     "ndcg@5": 0.8055
    },
-   "latency_ms_median": 0.36,
+   "latency_ms_median": 0.2,
    "context_chars_mean": 533,
    "per_question": [
     {
@@ -11386,7 +11386,7 @@
     "mrr": 0.8736,
     "ndcg@5": 0.8997
    },
-   "latency_ms_median": 0.36,
+   "latency_ms_median": 0.21,
    "context_chars_mean": 541,
    "per_question": [
     {
@@ -12262,7 +12262,7 @@
     "mrr": 0.9255,
     "ndcg@5": 0.938
    },
-   "latency_ms_median": 0.33,
+   "latency_ms_median": 11.6,
    "context_chars_mean": 524,
    "per_question": [
     {
@@ -13138,7 +13138,7 @@
     "mrr": 0.966,
     "ndcg@5": 0.9678
    },
-   "latency_ms_median": 521.98,
+   "latency_ms_median": 603.74,
    "context_chars_mean": 614,
    "per_question": [
     {
@@ -14069,7 +14069,7 @@
     "mrr": 0.9769,
     "ndcg@5": 0.9826
    },
-   "latency_ms_median": 489.24,
+   "latency_ms_median": 508.0,
    "context_chars_mean": 618,
    "per_question": [
     {

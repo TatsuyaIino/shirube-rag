@@ -36,7 +36,7 @@ SITE = ROOT / "demo" / "site"
 SRC = ROOT / "demo" / "src"
 MODEL = ROOT / "models" / "ruri-v3-30m-static-128"
 CODE_FILES = [
-    "README.md",
+    "README.md", "README.en.md",
     "shirube/pipeline.py", "shirube/chunking.py", "shirube/contextual.py", "shirube/bm25.py", "shirube/fusion.py",
     "shirube/embeddings.py", "shirube/rerank.py", "shirube/generation.py", "shirube/grounding.py", "shirube/textutil.py",
     "shirube/documents.py", "shirube/service.py", "shirube/api.py", "shirube/__main__.py",
