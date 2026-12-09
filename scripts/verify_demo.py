@@ -36,7 +36,8 @@ def check(page, url: str, kind: str, shots: Path | None) -> dict:
     resp = page.goto(url, wait_until="domcontentloaded")
     result["http_status"] = resp.status if resp else None
     page.wait_for_function("() => document.querySelector('#loadbar')?.hidden === true && document.querySelector('.sent, .abstain')", timeout=120_000)
-    result["mode_banner"] = page.locator("#modebar").is_visible() and "抜粋モード" in page.locator("#modebar").inner_text()
+    banner = page.locator("#modebar").inner_text() if page.locator("#modebar").is_visible() else ""
+    result["mode_banner"] = "抜粋モード" in banner and "規程にない質問を断る判定は動かない" in banner
     result["claude_option_hidden"] = not page.locator("#optrr").is_visible()
     result["no_out_of_scope_example"] = not any("社員食堂" in t for t in page.locator(".chip").all_inner_texts())
 

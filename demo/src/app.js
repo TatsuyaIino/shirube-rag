@@ -275,7 +275,7 @@ function renderAnswer(q, r, report, top, note, isAuto) {
     const issues = report.flatMap((s, i) => s.issues.map((m) => `${i + 1}文目: ${m}`));
     html += issues.length
       ? `<div class="verdict bad"><b>根拠の検証: 要確認</b><br>${issues.map(esc).join("<br>")}</div>`
-      : `<div class="verdict"><b class="okw">根拠の検証: 問題なし</b>（引用・数字・本文との重なりを確認）</div>`;
+      : `<div class="verdict"><b class="okw">根拠の検証: 問題なし</b>（引用・数字・本文との重なりを確認）${PUBLIC ? "<br>抜粋の文が引用元にあることを確かめただけで、質問に合った答えかどうかは確かめていません。" : ""}</div>`;
   }
   html += `<p class="small muted">回答の作り方: ${esc(r.generator)}${PUBLIC ? "（公開デモは LLM を使わず、範囲外の質問を断る判定もしません。条文が質問に合っているかは引用元で確かめてください）" : isAuto ? "（Claudeを呼ばない例）" : ""}${note ? `<br>${esc(note)}` : ""}</p>`;
   const cited = new Set(r.sentences.flatMap((s) => s.chunk_ids));
@@ -494,7 +494,7 @@ function renderHow() {
   ];
   if (PUBLIC) {
     steps[4][2] += " 公開デモでは、この段は行いません（そのため範囲外の質問を断る判定も動きません）。";
-    steps[5][2] += " 公開デモでは Claude を呼ばず、上位の条文から質問に近い文を抜き出して答えます（根拠の検証は同じように行います）。";
+    steps[5][2] += " 公開デモでは Claude を呼ばず、上位の条文から質問に近い文を抜き出して答えます。根拠の検証も行いますが、抜粋の文が引用元にあることを確かめるだけで、質問に合っているかは確かめません。";
   }
   $("#steps").innerHTML = steps.map(([t, sub, what, why, m], i) => `<div class="step"><h3><span class="num">${i + 1}</span>${esc(t)}<span class="small muted">${esc(sub)}</span></h3><p>${esc(what)}</p><p><b>なぜ:</b> ${esc(why)}</p><p class="m">${esc(m)}</p></div>`).join("");
   drawMetro(steps.map((s) => s[0]));
